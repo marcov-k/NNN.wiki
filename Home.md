@@ -1,6 +1,6 @@
 # NNN - Neural Network Notions - Documentation
 
-- ## [Installation]()
+- ## [Installation](https://github.com/marcov-k/NNN/wiki/Installation)
   - ### [Standard DLL Download]()
   - ### [NuGet Package]()
   - ### [Unity Package]()
