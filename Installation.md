@@ -1,8 +1,8 @@
-# Installation
+## Installation
 Installing Neural Network Notions via DLL download, NuGet, and Unity.
 
-## Standard DLL Download
+### Standard DLL Download
 
-## NuGet Package
+### NuGet Package
 
-## Unity Package
+### Unity Package
