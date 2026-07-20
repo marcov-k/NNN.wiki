@@ -1,0 +1,48 @@
+# NNN - Neural Network Notions - Documentation
+
+- ## [Installation]()
+  - ### [Standard DLL Download]()
+  - ### [NuGet Package]()
+  - ### [Unity Package]()
+
+- ## [Compatibility]()
+
+- ## [C# API]()
+  - ### [Trainers]()
+  - ### [Optimizers]()
+  - ### [Costs]()
+  - ### [Models]()
+  - ### [Layers]()
+  - ### [Environments]()
+  - ### [Buffers/Records]()
+  - ### [Save System]()
+
+- ## [Core Design Principles]()
+  - ### [Development Goals / Aims]()
+  - ### [Design Philosophy]()
+
+- ## [Mathematical Definitions]()
+  - ### [Element-wise tensor operations]()
+  - ### [Complex tensor operations]()
+  - ### [Activation functions]()
+  - ### [Cost functions]()
+  - ### [Optimizer functions]()
+  - ### [Miscellaneous functions]()
+
+- ## [C# Implementation]()
+
+- ## [C# / C++ Barrier]()
+  - ### [Interop]()
+  - ### [Preventing Memory Leaks / Memory Management]()
+
+- ## [C++ Implementation]()
+
+- ## [File Format (.nnn)]()
+  - ### [General formatting notes]()
+  - ### [File header format]()
+  - ### [Model header format]()
+  - ### [Layer header format]()
+  - ### [Layer data format]()
+  - ### [Activation function data format]()
+  - ### [Tensor format]()
+  - ### [Primitive data type formats]()
