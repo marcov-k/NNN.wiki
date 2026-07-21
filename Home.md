@@ -36,6 +36,10 @@
   - ### [Preventing Memory Leaks / Memory Management]()
 
 - ## [C++ Implementation]()
+  - ### [Tensors]()
+  - ### [Other Neural Network Functions]()
+  - ### [SIMD Vectorization]()
+  - ### [Parallelization]()
 
 - ## [File Format (.nnn)]()
   - ### [General formatting notes]()
