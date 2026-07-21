@@ -58,6 +58,7 @@
   - ### [Other Neural Network Functions](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#other-neural-network-functions)
   - ### [SIMD Vectorization](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#simd-vectorization)
   - ### [Parallelization](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#parallelization)
+  - ### [Compiler Settings](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#compiler-settings)
 
 - ## [File Format (.nnn)](https://github.com/marcov-k/NNN/wiki/File-Format)
   - ### [General Formatting Notes](https://github.com/marcov-k/NNN/wiki/File-Format#general-formatting-notes)
