@@ -1,5 +1,5 @@
 ## Installation
-Installing Neural Network Notions via DLL download, NuGet, and Unity.
+Installing Neural Network Notions via DLL download, NuGet, and Unity. Also refer to the [Compatibility Documentation](https://github.com/marcov-k/NNN/wiki/Compatibility)
 
 ### Standard DLL Download
 1. Download the NNN-vX.X.X.zip file from the GitHub release.
