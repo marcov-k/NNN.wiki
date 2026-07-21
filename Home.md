@@ -29,7 +29,24 @@
   - ### [Optimizer functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#optimizer-functions)
   - ### [Miscellaneous functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#miscellaneous-functions)
 
+- ## [Repository Organization](https://github.com/marcov-k/NNN/wiki/Repository-Organization)
+
 - ## [C# Implementation](https://github.com/marcov-k/NNN/wiki/C%23-Implementation)
+  - ### [Activations](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#activations)
+  - ### [Autodiff](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#autodiff)
+  - ### [Buffers](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#buffers)
+  - ### [Compiler Attributes](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#compiler-attributes)
+  - ### [Costs](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#costs)
+  - ### [DQN Environments](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#dqn-environments)
+  - ### [Episodes](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#episodes)
+  - ### [Interop](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#interop)
+  - ### [Models](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#models)
+  - ### [Layers](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#layers)
+  - ### [Optimizers](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#optimizers)
+  - ### [Trainers](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#trainers)
+  - ### [Utilities](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#utilities)
+  - ### [Data Loaders](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#data-loaders)
+  - ### [Save System](https://github.com/marcov-k/NNN/wiki/C%23-Implementation#save-system)
 
 - ## [C# / C++ Barrier](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier)
   - ### [Interop](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier#interop)
@@ -37,6 +54,7 @@
 
 - ## [C++ Implementation](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation)
   - ### [Tensors](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#tensors)
+  - ### [Autodiff Engine](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#autodiff-engine)
   - ### [Other Neural Network Functions](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#other-neural-network-functions)
   - ### [SIMD Vectorization](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#simd-vectorization)
   - ### [Parallelization](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#parallelization)
