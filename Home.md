@@ -7,14 +7,14 @@
 
 - ## [Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility)
 
-- ## [C# API]()
+- ## [C# API](https://github.com/marcov-k/NNN/wiki/C#-API)
   - ### [Trainers]()
   - ### [Optimizers]()
   - ### [Costs]()
   - ### [Models]()
   - ### [Layers]()
   - ### [Environments]()
-  - ### [Buffers/Records]()
+  - ### [Buffers / Records]()
   - ### [Save System]()
 
 - ## [Core Design Principles]()
