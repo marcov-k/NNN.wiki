@@ -31,15 +31,15 @@
 
 - ## [C# Implementation](https://github.com/marcov-k/NNN/wiki/C%23-Implementation)
 
-- ## [C# / C++ Barrier](https://github.com/marcov-k/NNN/wiki/C%23---C---Barrier)
-  - ### [Interop](https://github.com/marcov-k/NNN/wiki/C%23---C---Barrier#interop)
-  - ### [Preventing Memory Leaks / Memory Management](https://github.com/marcov-k/NNN/wiki/C%23---C---Barrier#preventing-memory-leaks--memory-management)
+- ## [C# / C++ Barrier](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier)
+  - ### [Interop](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier#interop)
+  - ### [Preventing Memory Leaks / Memory Management](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier#preventing-memory-leaks--memory-management)
 
-- ## [C++ Implementation](https://github.com/marcov-k/NNN/wiki/C---Implementation)
-  - ### [Tensors](https://github.com/marcov-k/NNN/wiki/C---Implementation#tensors)
-  - ### [Other Neural Network Functions](https://github.com/marcov-k/NNN/wiki/C---Implementation#other-neural-network-functions)
-  - ### [SIMD Vectorization](https://github.com/marcov-k/NNN/wiki/C---Implementation#simd-vectorization)
-  - ### [Parallelization](https://github.com/marcov-k/NNN/wiki/C---Implementation#parallelization)
+- ## [C++ Implementation](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation)
+  - ### [Tensors](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#tensors)
+  - ### [Other Neural Network Functions](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#other-neural-network-functions)
+  - ### [SIMD Vectorization](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#simd-vectorization)
+  - ### [Parallelization](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#parallelization)
 
 - ## [File Format (.nnn)]()
   - ### [General formatting notes]()
