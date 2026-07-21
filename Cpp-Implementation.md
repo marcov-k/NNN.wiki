@@ -10,3 +10,5 @@ Complete documentation of the native C++ code.
 ### SIMD Vectorization
 
 ### Parallelization
+
+### Compiler Settings
