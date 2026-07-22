@@ -72,3 +72,5 @@
   - ### [Activation Function Data Format](https://github.com/marcov-k/NNN/wiki/File-Format#activation-function-data-format)
   - ### [Tensor Format](https://github.com/marcov-k/NNN/wiki/File-Format#tensor-format)
   - ### [Primitive Data Type Formats](https://github.com/marcov-k/NNN/wiki/File-Format#primitive-data-type-formats)
+  - ### [Layer IDs](https://github.com/marcov-k/NNN/wiki/File-Format#layer-ids)
+  - ### [Activation IDs](https://github.com/marcov-k/NNN/wiki/File-Format#activation-ids)
