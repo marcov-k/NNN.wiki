@@ -7,7 +7,7 @@
 
 - ## [Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility)
   - ### [Language, Hardware, and OS Requirements](https://github.com/marcov-k/NNN/wiki/Compatibility#language-hardware-and-os-requirements)
-  - ### [.Net Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility#net-compatibility)
+  - ### [.NET Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility#net-compatibility)
   - ### [Unity Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility#unity-compatibility)
 
 - ## [C# API](https://github.com/marcov-k/NNN/wiki/C%23-API)
