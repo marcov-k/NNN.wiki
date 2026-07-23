@@ -1,5 +1,6 @@
 ## Repository Organization
 Complete organization of the Neural Network Notions repository.
+##
 
 ### Branch "master"
 Primary branch for all Neural Network Notions packages.
