@@ -1,8 +1,7 @@
-## Repository Organization
 Complete organization of the Neural Network Notions repository.
 ##
 
-### Branch "master"
+## Branch "master"
 Primary branch for all Neural Network Notions packages.
 ##
 master - Branch\
@@ -172,7 +171,7 @@ master - Branch\
 ├─ README.md - Neural Network Notions readme\
 └─ README.md.meta - Corresponding Unity .meta file
 
-### Branch "upm"
+## Branch "upm"
 Unity Package Manager release branch.
 ##
 upm - Branch\
