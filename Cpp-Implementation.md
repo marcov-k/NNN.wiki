@@ -1,15 +1,14 @@
-## C++ Implementation
 Complete documentation of the native C++ code.
 ##
 
-### Tensors
+## Tensors
 
-### Autodiff Engine
+## Autodiff Engine
 
-### Other Neural Network Functions
+## Other Neural Network Functions
 
-### SIMD Vectorization
+## SIMD Vectorization
 
-### Parallelization
+## Parallelization
 
-### Compiler Settings
+## Compiler Settings
