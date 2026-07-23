@@ -1,19 +1,18 @@
-## C# API
 Complete C# API functionality.
 ##
 
-### Trainers
+## Trainers
 
-### Optimizers
+## Optimizers
 
-### Costs
+## Costs
 
-### Models
+## Models
 
-### Layers
+## Layers
 
-### Environments
+## Environments
 
-### Buffers / Records
+## Buffers / Records
 
-### Save System
+## Save System
