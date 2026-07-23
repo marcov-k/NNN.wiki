@@ -1,5 +1,6 @@
 ## Mathematical Definitions
 Definitions of mathematical functions used in Neural Network Notions.
+##
 
 ### Element-wise Tensor Operations
 
