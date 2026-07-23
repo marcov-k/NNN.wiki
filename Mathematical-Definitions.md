@@ -1,15 +1,14 @@
-## Mathematical Definitions
 Definitions of mathematical functions used in Neural Network Notions.
 ##
 
-### Element-wise Tensor Operations
+## Element-wise Tensor Operations
 
-### Complex Tensor Operations
+## Complex Tensor Operations
 
-### Activation Functions
+## Activation Functions
 
-### Cost Functions
+## Cost Functions
 
-### Optimizer Functions
+## Optimizer Functions
 
-### Miscellaneous Functions
+## Miscellaneous Functions
