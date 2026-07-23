@@ -1,5 +1,6 @@
 ## Compatibility
 Language, .NET, and Unity version compatibility.
+##
 
 ### Language, Hardware, and OS Requirements
 - Uses the C# 9.0 and C++ 20 standards with OpenMP LLVM.
