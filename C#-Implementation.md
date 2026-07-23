@@ -1,33 +1,32 @@
-## C# Implementation
 Complete documentation of the managed C# code.
 ##
 
-### Activations
+## Activations
 
-### Autodiff
+## Autodiff
 
-### Buffers
+## Buffers
 
-### Compiler Attributes
+## Compiler Attributes
 
-### Costs
+## Costs
 
-### DQN Environments
+## DQN Environments
 
-### Episodes
+## Episodes
 
-### Interop
+## Interop
 
-### Models
+## Models
 
-#### Layers
+### Layers
 
-### Optimizers
+## Optimizers
 
-### Trainers
+## Trainers
 
-### Utilities
+## Utilities
 
-#### Data Loaders
+### Data Loaders
 
-#### Save System
+### Save System
