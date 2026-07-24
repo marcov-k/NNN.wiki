@@ -13,7 +13,7 @@
 - ## [C# API](https://github.com/marcov-k/NNN/wiki/C%23-API)
   - ### [Trainers](https://github.com/marcov-k/NNN/wiki/C%23-API#trainers)
   - ### [Optimizers](https://github.com/marcov-k/NNN/wiki/C%23-API#optimizers)
-  - ### [Costs](https://github.com/marcov-k/NNN/wiki/C%23-API#cost-functions)
+  - ### [Cost Functions](https://github.com/marcov-k/NNN/wiki/C%23-API#cost-functions)
   - ### [Models](https://github.com/marcov-k/NNN/wiki/C%23-API#models)
   - ### [Layers](https://github.com/marcov-k/NNN/wiki/C%23-API#layers)
   - ### [Activation Functions](https://github.com/marcov-k/NNN/wiki/C%23-API#activation-functions)
