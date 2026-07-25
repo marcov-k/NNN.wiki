@@ -21,7 +21,7 @@ Complete documentation of the .nnn file format used by Neural Network Notions.
 ## Layer Data Format
 - ### Shared - always comes before type-specific data:
   - Activation ID -> unsigned byte -> ID of the layer's activation function ([see ID list](#activation-ids))
-  - Dropout -> double (8 bytes) -> dropout parameter of the layer
+  - Dropout -> float (4 bytes) -> dropout parameter of the layer
   - Bias -> tensor ([see formatting](#tensor-format)) -> bias parameter of the layer
 - ### Dense:
   - Neuron Count -> int32 (4 bytes) -> number of neurons in the layer
@@ -34,12 +34,12 @@ Complete documentation of the .nnn file format used by Neural Network Notions.
 ## Activation Function Data Format
 Found immediately after Activation ID - for activation functions with parameters
 - ### Leaky ReLU:
-  - Tau -> double (8 bytes) -> tau parameter of the function
+  - Tau -> float (4 bytes) -> tau parameter of the function
 
 ## Tensor Format
 - Dimensions -> int32 array ([see formatting](#int32-array-format)) -> dimensions of the tensor
 - RequiresGrad -> boolean ([see formatting](#boolean-format)) -> whether the tensor requires gradients to be calculated
-- Data -> double array ([see formatting](#double-array-format)) -> linear array of the tensor's data values (row-major ordering)
+- Data -> float array ([see formatting](#float-array-format)) -> linear array of the tensor's data values (row-major ordering)
 
 ## Primitive Data Type Formats
 - ### String Format (UTF8):
@@ -48,9 +48,9 @@ Found immediately after Activation ID - for activation functions with parameters
 - ### Int32 Array Format:
   - Length -> int32 (4 bytes) -> number of elements in the array
   - Elements -> int32[Length] (4 bytes each) -> elements in the array
-- ### Double Array Format:
+- ### Float Array Format:
   - Length -> int32 (4 bytes) -> number of elements in the array
-  - Elements -> double[Length] (8 bytes each) -> elements in the array
+  - Elements -> float[Length] (4 bytes each) -> elements in the array
 - ### Boolean Format:
   - 1 bytes -> 1 = true, 0 = false
 
