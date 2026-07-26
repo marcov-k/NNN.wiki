@@ -41,8 +41,8 @@ Initializes a new Trainer instance to train the given neural network model.
 ##### Signature:
 ```
 public void Train(BatchBuffer batchBuffer, int batchSize, int epochs, bool batchAllInputs = true,
-    Func<Model, int, bool>? testFunc = null, bool decayLR = true, float minLRFraction = 0.1f, int testEvery = 100,
-    int testLength = 1000);
+    Func<Model, int, bool>? testFunc = null, bool decayLR = true, float minLRFraction = 0.1f,
+    int testEvery = 100, int testLength = 1000);
 ```
 ##### Parameters:
   - batchBuffer - BatchBuffer instance to sample training batches from
