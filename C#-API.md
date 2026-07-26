@@ -9,14 +9,17 @@ Classes for handling the training of neural networks.
 ### (Standard) Trainer - Class
 #### Overview
 Provides standard supervised training functionality using predefined training datasets and optional testing datasets.
+<br>
 
 #### Using Directive
 ```
 using NNNCSharp.Components.Trainers;
 ```
+<br>
 
 #### Properties
   - public Model Model { get; private set; } - stores the neural network being trained by the instance - updated to the best-performing version after every Train() call
+<br>
 
 #### Constructor
 ##### Signature:
@@ -30,6 +33,8 @@ public Trainer(Model model, Optimizer optimizer, Cost cost, float maxGradNorm = 
   - maxGradNorm - the maximum gradient norm to clip gradients to
 ##### Purpose / Functionality:
 Initializes a new Trainer instance to train the given neural network model.
+<br>
+<br>
 
 #### Train - Function
 ##### Signature:
