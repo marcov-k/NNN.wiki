@@ -109,7 +109,8 @@ Initializes a new DQNTrainer instance to train the given neural network.
 #### Train - Function
 ##### Signature:
 ```
-public void Train(ref FIFOBuffer<Episode>? episodeBuffer, int episodes = 1000, int testEvery = 100, int testEpisodes = 5000);
+public void Train(ref FIFOBuffer<Episode>? episodeBuffer, int episodes = 1000, int testEvery = 100,
+    int testEpisodes = 5000);
 ```
 ##### Parameters:
   - episodeBuffer - optional buffer to store recent training episodes in - can be used to view previous episodes after training is completed
