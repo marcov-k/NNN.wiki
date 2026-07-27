@@ -19,18 +19,18 @@ using NNNCSharp.Components.Trainers;
 <br>
 
 #### Properties
-  - public Model Model { get; private set; } - stores the neural network being trained by the instance - updated to the best-performing version after every Train() call
+  - public [Model](#models) Model { get; private set; } - stores the [neural network](#models) being trained by the instance - updated to the best-performing version after every Train() call
 <br>
 
 #### Constructor
 ##### Signature:
 ```
-public Trainer(Model model, Optimizer optimizer, Cost cost, float maxGradNorm = 1.0f);
+public Trainer([Model](#models) model, [Optimizer](#optimizers) optimizer, [Cost](#costs) cost, float maxGradNorm = 1.0f);
 ```
 ##### Parameters:
-  - model - neural network to train
-  - optimizer - optimizer instance to use for parameter updates
-  - cost - cost function instance to use during loss calculation
+  - model - [neural network](#models) to train
+  - optimizer - [optimizer](#optimizers) instance to use for parameter updates
+  - cost - [cost function](#costs) instance to use during loss calculation
   - maxGradNorm - maximum gradient norm to clip gradients to
 ##### Purpose / Functionality:
 Initializes a new Trainer instance to train the given neural network model.
@@ -40,12 +40,12 @@ Initializes a new Trainer instance to train the given neural network model.
 #### Train - Function
 ##### Signature:
 ```
-public void Train(BatchBuffer batchBuffer, int batchSize, int epochs, bool batchAllInputs = true,
+public void Train([BatchBuffer](#buffers--records) batchBuffer, int batchSize, int epochs, bool batchAllInputs = true,
     Func<Model, int, bool>? testFunc = null, bool decayLR = true, float minLRFraction = 0.1f,
     int testEvery = 100, int testLength = 1000);
 ```
 ##### Parameters:
-  - batchBuffer - BatchBuffer instance to sample training batches from
+  - batchBuffer - [BatchBuffer](#buffers--records) instance to sample training batches from
   - batchSize - number of input-target pairs to use per training batch
   - epochs - total number of epochs to train for
   - batchAllInputs - whether to train on the maximum possible number of training batches every epoch - does not repeat any input-target pairs in a single epoch
@@ -71,23 +71,23 @@ using NNNCSharp.Components.Trainers;
 <br>
 
 #### Properties
-  - public Model Agent { get; private set; } - stores the neural network agent being trained by the instance - updated to the best-performing version after every Train() call
+  - public [Model](#models) Agent { get; private set; } - stores the neural network agent being trained by the instance - updated to the best-performing version after every Train() call
 <br>
 
 #### Constructor
 ##### Signature:
 ```
-public DQNTrainer(Model agent, DQNEnvironment environment, Optimizer optimizer, Cost cost,
+public DQNTrainer([Model](#models) agent, [DQNEnvironment](#environments) environment, [Optimizer](#optimizers) optimizer, [Cost](#costs) cost,
     int trainEvery = 4, float discount = 0.995f, float exploration = 1.0f, float explorationDecay = 0.99f,
     float minExploration = 0.01f, int replayBufferSize = 10000, int batchSize = 64, int agentBufferSize = 5,
     int opponentCopyRate = 100, int minRandomOpponentEpisodes = 200, float tau = 0.005f,
     float maxGradNorm = 1.0f, int minExperiences = 1000);
 ```
 ##### Parameters:
-  - agent - neural network to train
-  - environment - discrete environment instance to train the agent in
-  - optimizer - optimizer instance to use for parameter updates
-  - cost - cost function instance to use during loss calculation
+  - agent - [neural network](#models) to train
+  - environment - [discrete environment](#environments) instance to train the agent in
+  - optimizer - [optimizer](#optimizers) instance to use for parameter updates
+  - cost - [cost function](#costs) instance to use during loss calculation
   - trainEvery - number of environment steps between agent training steps
   - discount - discount factor to apply during Q-Value estimation
   - exploration - initial exploration rate to use
@@ -109,11 +109,11 @@ Initializes a new DQNTrainer instance to train the given neural network.
 #### Train - Function
 ##### Signature:
 ```
-public void Train(ref FIFOBuffer<Episode>? episodeBuffer, int episodes = 1000, int testEvery = 100,
+public void Train(ref [FIFOBuffer<Episode>](#buffers--records)? episodeBuffer, int episodes = 1000, int testEvery = 100,
     int testEpisodes = 5000);
 ```
 ##### Parameters:
-  - episodeBuffer - optional buffer to store recent training episodes in - can be used to view previous episodes after training is completed
+  - episodeBuffer - optional [buffer](#buffers--records) to store recent training episodes in - can be used to view previous episodes after training is completed
   - episodes - number of episodes to train for
   - testEvery - number of episodes between performance evaluations
   - testEpisodes - number of episodes to run during each performance evaluation
