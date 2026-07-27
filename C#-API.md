@@ -19,7 +19,7 @@ using NNNCSharp.Components.Trainers;
 <br>
 
 #### Properties
-  - public [Model](#models) Model { get; private set; } - stores the [neural network](#models) being trained by the instance - updated to the best-performing version after every Train() call
+  - public [Model](#models) Model { get; private set; } - stores the neural network being trained by the instance - updated to the best-performing version after every Train() call
 <br>
 
 #### Constructor
