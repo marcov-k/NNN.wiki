@@ -1,4 +1,4 @@
-Complete C# API documentation - only shows publicly exposed classes and functions.<br>
+Complete C# API documentation - only shows publicly exposed classes, functions, and properties.<br>
 Also refer to the [Mathematical Definitions Documentation](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions) for the exact formulas used by the API's functions.
 ##
 
