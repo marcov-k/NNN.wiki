@@ -17,6 +17,7 @@
   - ### [Models](https://github.com/marcov-k/NNN/wiki/C%23-API#models)
   - ### [Layers](https://github.com/marcov-k/NNN/wiki/C%23-API#layers)
   - ### [Activation Functions](https://github.com/marcov-k/NNN/wiki/C%23-API#activation-functions)
+  - ### [Tensors](https://github.com/marcov-k/NNN/wiki/C%23-API#tensors)
   - ### [Environments](https://github.com/marcov-k/NNN/wiki/C%23-API#environments)
   - ### [Buffers / Records](https://github.com/marcov-k/NNN/wiki/C%23-API#buffers--records)
   - ### [Save System](https://github.com/marcov-k/NNN/wiki/C%23-API#save-system)
