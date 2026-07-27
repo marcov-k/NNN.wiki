@@ -25,13 +25,13 @@ using NNNCSharp.Components.Trainers;
 #### Constructor
 ##### Signature:
 ```
-public Trainer([Model](#models) model, [Optimizer](#optimizers) optimizer, [Cost](#costs) cost, float maxGradNorm = 1.0f);
+public Trainer(Model model, Optimizer optimizer, Cost cost, float maxGradNorm = 1.0f);
 ```
 ##### Parameters:
-  - model - neural network to train
-  - optimizer - optimizer instance to use for parameter updates
-  - cost - cost function instance to use during loss calculation
-  - maxGradNorm - maximum gradient norm to clip gradients to
+  - [Model](#models) model - neural network to train
+  - [Optimizer](#optimizers) optimizer - optimizer instance to use for parameter updates
+  - [Cost](#costs) cost - cost function instance to use during loss calculation
+  - float maxGradNorm - maximum gradient norm to clip gradients to
 ##### Purpose / Functionality:
 Initializes a new Trainer instance to train the given neural network model.
 <br>
@@ -40,20 +40,20 @@ Initializes a new Trainer instance to train the given neural network model.
 #### Train - Function
 ##### Signature:
 ```
-public void Train([BatchBuffer](#buffers--records) batchBuffer, int batchSize, int epochs, bool batchAllInputs = true,
+public void Train(BatchBuffer batchBuffer, int batchSize, int epochs, bool batchAllInputs = true,
     Func<Model, int, bool>? testFunc = null, bool decayLR = true, float minLRFraction = 0.1f,
     int testEvery = 100, int testLength = 1000);
 ```
 ##### Parameters:
-  - batchBuffer - BatchBuffer instance to sample training batches from
-  - batchSize - number of input-target pairs to use per training batch
-  - epochs - total number of epochs to train for
-  - batchAllInputs - whether to train on the maximum possible number of training batches every epoch - does not repeat any input-target pairs in a single epoch
-  - testFunc - optional fitness test function to use for performance evaluation - should receive the training neural network and test index as arguments and return whether the model successfully past the performance test - performance tests will be skipped if left null
-  - decayLR - whether to decay the learning rate over the course of training - uses a single-cycle Cosine Annealing Learning Rate Decay function
-  - minLRFraction - minimum fraction of its initial value to which the learning rate is allowed to decay - will be reached on the final epoch
-  - testEvery - number of epochs to run between performance evaluations
-  - testLength - number of times to run the fitness test function for each performance evaluation
+  - [BatchBuffer](#buffers--records) batchBuffer - BatchBuffer instance to sample training batches from
+  - int batchSize - number of input-target pairs to use per training batch
+  - int epochs - total number of epochs to train for
+  - bool batchAllInputs - whether to train on the maximum possible number of training batches every epoch - does not repeat any input-target pairs in a single epoch
+  - Func<[Model](#models), int, bool>? testFunc - optional fitness test function to use for performance evaluation - should receive the training neural network and test index as arguments and return whether the model successfully past the performance test - performance tests will be skipped if left null
+  - bool decayLR - whether to decay the learning rate over the course of training - uses a single-cycle Cosine Annealing Learning Rate Decay function
+  - float minLRFraction - minimum fraction of its initial value to which the learning rate is allowed to decay - will be reached on the final epoch
+  - int testEvery - number of epochs to run between performance evaluations
+  - int testLength - number of times to run the fitness test function for each performance evaluation
 ##### Purpose / Functionality:
 Trains the model contained in the instance for a given number of epochs. If provided with a fitness function (testFunc), will cache the best-performing model at each performance evaluation and will store the overall best-performing version in the instance's Model property after the final training epoch. __The trained model should always be read from the instance's Model property after calling Train().__
 
@@ -77,30 +77,30 @@ using NNNCSharp.Components.Trainers;
 #### Constructor
 ##### Signature:
 ```
-public DQNTrainer([Model](#models) agent, [DQNEnvironment](#environments) environment, [Optimizer](#optimizers) optimizer, [Cost](#costs) cost,
+public DQNTrainer(Model agent, DQNEnvironment environment, Optimizer optimizer, Cost cost,
     int trainEvery = 4, float discount = 0.995f, float exploration = 1.0f, float explorationDecay = 0.99f,
     float minExploration = 0.01f, int replayBufferSize = 10000, int batchSize = 64, int agentBufferSize = 5,
     int opponentCopyRate = 100, int minRandomOpponentEpisodes = 200, float tau = 0.005f,
     float maxGradNorm = 1.0f, int minExperiences = 1000);
 ```
 ##### Parameters:
-  - agent - neural network to train
-  - environment - discrete environment instance to train the agent in
-  - optimizer - optimizer instance to use for parameter updates
-  - cost - cost function instance to use during loss calculation
-  - trainEvery - number of environment steps between agent training steps
-  - discount - discount factor to apply during Q-Value estimation
-  - exploration - initial exploration rate to use
-  - explorationDecay - factor by which to decay the learning rate after every training episode
-  - minExploration - minimum exploration rate to decay to
-  - replayBufferSize - number of experiences to store for replay during training
-  - batchSize - number of experiences to include in each training batch
-  - agentBufferSize - number of frozen past agent versions to store - used as opponents in self-play environments
-  - opponentCopyRate - number of training episodes between agent versions being frozen to use as opponents - only applicable to self-play environments
-  - minRandomOpponentEpisodes - minimum number of episodes which must be played against a random opponent - only applicable to self-play environments
-  - tau - tau value to use during smooth target model parameter updates
-  - maxGradNorm - maximum gradient norm to clip gradients to
-  - minExperiences - minimum number of stored experiences required prior to starting training
+  - [Model](#models) agent - neural network to train
+  - [DQNEnvironment](#environments) environment - discrete environment instance to train the agent in
+  - [Optimizer](#optimizers) optimizer - optimizer instance to use for parameter updates
+  - [Cost](#costs) cost - cost function instance to use during loss calculation
+  - int trainEvery - number of environment steps between agent training steps
+  - float discount - discount factor to apply during Q-Value estimation
+  - float exploration - initial exploration rate to use
+  - float explorationDecay - factor by which to decay the learning rate after every training episode
+  - float minExploration - minimum exploration rate to decay to
+  - int replayBufferSize - number of experiences to store for replay during training
+  - int batchSize - number of experiences to include in each training batch
+  - int agentBufferSize - number of frozen past agent versions to store - used as opponents in self-play environments
+  - int opponentCopyRate - number of training episodes between agent versions being frozen to use as opponents - only applicable to self-play environments
+  - int minRandomOpponentEpisodes - minimum number of episodes which must be played against a random opponent - only applicable to self-play environments
+  - float tau - tau value to use during smooth target model parameter updates
+  - float maxGradNorm - maximum gradient norm to clip gradients to
+  - int minExperiences - minimum number of stored experiences required prior to starting training
 ##### Purpose / Functionality:
 Initializes a new DQNTrainer instance to train the given neural network.
 <br>
@@ -109,14 +109,14 @@ Initializes a new DQNTrainer instance to train the given neural network.
 #### Train - Function
 ##### Signature:
 ```
-public void Train(ref [FIFOBuffer<Episode>](#buffers--records)? episodeBuffer, int episodes = 1000, int testEvery = 100,
+public void Train(ref FIFOBuffer<Episode>? episodeBuffer, int episodes = 1000, int testEvery = 100,
     int testEpisodes = 5000);
 ```
 ##### Parameters:
-  - episodeBuffer - optional buffer to store recent training episodes in - can be used to view previous episodes after training is completed
-  - episodes - number of episodes to train for
-  - testEvery - number of episodes between performance evaluations
-  - testEpisodes - number of episodes to run during each performance evaluation
+  - ref [FIFOBuffer<Episode>](#buffers--records)? episodeBuffer - optional buffer to store recent training episodes in - can be used to view previous episodes after training is completed
+  - int episodes - number of episodes to train for
+  - int testEvery - number of episodes between performance evaluations
+  - int testEpisodes - number of episodes to run during each performance evaluation
 ##### Purpose / Functionality:
 Trains the agent contained in the instance for a given number of episodes. Will use the environment's fitness function to cache the best-performing agent at each performance evaluation and will store the overall best-performing version in the instance's Model property after the final training episode. __The trained agent should always be read from the instance's Model property after calling Train().__
 
@@ -147,7 +147,7 @@ using NNNCSharp.Components.Optimizers;
 public Optimizer(float learningRate);
 ```
 ##### Parameters:
-  - learningRate - learning rate factor to apply during parameter updates
+  - float learningRate - learning rate factor to apply during parameter updates
 ##### Purpose / Functionality:
 Serves as the default constructor for all optimizers.
 <br>
@@ -156,11 +156,11 @@ Serves as the default constructor for all optimizers.
 #### Step - Function
 ##### Signature:
 ```
-public abstract void Step([Tensor](#tensors) parameter, int iterations);
+public abstract void Step(Tensor parameter, int iterations);
 ```
 ##### Parameters:
-  - parameter - parameter tensor to update values of
-  - iterations - number of times the neural network's parameters have been updated
+  - [Tensor](#tensors) parameter - parameter tensor to update values of
+  - int iterations - number of times the neural network's parameters have been updated
 ##### Purpose / Functionality:
 Abstract function declaration used by all optimizer parameter update functions.
 
@@ -187,7 +187,7 @@ using NNNCSharp.Components.Optimizers;
 public SGD(float learningRate) : base(learningRate);
 ```
 ##### Parameters:
-  - learningRate - learning rate factor to apply during parameter updates
+  - float learningRate - learning rate factor to apply during parameter updates
 ##### Purpose / Functionality:
 Creates a new Stochastic Gradient Descent optimizer instance.
 <br>
@@ -196,11 +196,11 @@ Creates a new Stochastic Gradient Descent optimizer instance.
 #### Step - Function
 ##### Signature:
 ```
-public override void Step([Tensor](#tensors) parameter, int iterations);
+public override void Step(Tensor parameter, int iterations);
 ```
 ##### Parameters:
-  - parameter - parameter tensor to update values of
-  - iterations - number of times the neural network's parameters have been updated
+  - [Tensor](#tensors) parameter - parameter tensor to update values of
+  - int iterations - number of times the neural network's parameters have been updated
 ##### Purpose / Functionality:
 Updates the parameter tensor's values based on the current stored gradients using the Stochastic Gradient Descent optimizer function.
 
