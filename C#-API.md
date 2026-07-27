@@ -28,9 +28,9 @@ using NNNCSharp.Components.Trainers;
 public Trainer([Model](#models) model, [Optimizer](#optimizers) optimizer, [Cost](#costs) cost, float maxGradNorm = 1.0f);
 ```
 ##### Parameters:
-  - model - [neural network](#models) to train
-  - optimizer - [optimizer](#optimizers) instance to use for parameter updates
-  - cost - [cost function](#costs) instance to use during loss calculation
+  - model - neural network to train
+  - optimizer - optimizer instance to use for parameter updates
+  - cost - cost function instance to use during loss calculation
   - maxGradNorm - maximum gradient norm to clip gradients to
 ##### Purpose / Functionality:
 Initializes a new Trainer instance to train the given neural network model.
@@ -45,7 +45,7 @@ public void Train([BatchBuffer](#buffers--records) batchBuffer, int batchSize, i
     int testEvery = 100, int testLength = 1000);
 ```
 ##### Parameters:
-  - batchBuffer - [BatchBuffer](#buffers--records) instance to sample training batches from
+  - batchBuffer - BatchBuffer instance to sample training batches from
   - batchSize - number of input-target pairs to use per training batch
   - epochs - total number of epochs to train for
   - batchAllInputs - whether to train on the maximum possible number of training batches every epoch - does not repeat any input-target pairs in a single epoch
@@ -84,10 +84,10 @@ public DQNTrainer([Model](#models) agent, [DQNEnvironment](#environments) enviro
     float maxGradNorm = 1.0f, int minExperiences = 1000);
 ```
 ##### Parameters:
-  - agent - [neural network](#models) to train
-  - environment - [discrete environment](#environments) instance to train the agent in
-  - optimizer - [optimizer](#optimizers) instance to use for parameter updates
-  - cost - [cost function](#costs) instance to use during loss calculation
+  - agent - neural network to train
+  - environment - discrete environment instance to train the agent in
+  - optimizer - optimizer instance to use for parameter updates
+  - cost - cost function instance to use during loss calculation
   - trainEvery - number of environment steps between agent training steps
   - discount - discount factor to apply during Q-Value estimation
   - exploration - initial exploration rate to use
@@ -113,7 +113,7 @@ public void Train(ref [FIFOBuffer<Episode>](#buffers--records)? episodeBuffer, i
     int testEpisodes = 5000);
 ```
 ##### Parameters:
-  - episodeBuffer - optional [buffer](#buffers--records) to store recent training episodes in - can be used to view previous episodes after training is completed
+  - episodeBuffer - optional buffer to store recent training episodes in - can be used to view previous episodes after training is completed
   - episodes - number of episodes to train for
   - testEvery - number of episodes between performance evaluations
   - testEpisodes - number of episodes to run during each performance evaluation
@@ -122,6 +122,87 @@ Trains the agent contained in the instance for a given number of episodes. Will 
 
 ##
 ## Optimizers
+Classes for handling neural network parameter updates.
+
+##
+### Optimizer - Abstract Class
+#### Overview
+Base class defining general optimizer functionality and signatures. Can be inherited from to define custom optimizer functions.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Optimizers;
+```
+<br>
+
+#### Properties
+  - public float LR { get; set; } - learning rate factor applied during parameter updates
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Optimizer(float learningRate);
+```
+##### Parameters:
+  - learningRate - learning rate factor to apply during parameter updates
+##### Purpose / Functionality:
+Serves as the default constructor for all optimizers.
+<br>
+<br>
+
+#### Step - Function
+##### Signature:
+```
+public abstract void Step([Tensor](#tensors) parameter, int iterations);
+```
+##### Parameters:
+  - parameter - parameter tensor to update values of
+  - iterations - number of times the neural network's parameters have been updated
+##### Purpose / Functionality:
+Abstract function declaration used by all optimizer parameter update functions.
+
+##
+### SGD - Class
+#### Overview
+Stochastic Gradient Descent optimizer. Inherits from [Optimizer](#optimizer---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Optimizers;
+```
+<br>
+
+#### Properties
+  - public float LR { get; set; } - learning rate factor applied during parameter updates
+<br>
+
+#### Constructor
+##### Signature:
+```
+public SGD(float learningRate) : base(learningRate);
+```
+##### Parameters:
+  - learningRate - learning rate factor to apply during parameter updates
+##### Purpose / Functionality:
+Creates a new Stochastic Gradient Descent optimizer instance.
+<br>
+<br>
+
+#### Step - Function
+##### Signature:
+```
+public override void Step([Tensor](#tensors) parameter, int iterations);
+```
+##### Parameters:
+  - parameter - parameter tensor to update values of
+  - iterations - number of times the neural network's parameters have been updated
+##### Purpose / Functionality:
+Updates the parameter tensor's values based on the current stored gradients using the Stochastic Gradient Descent optimizer function.
 
 ## Cost Functions
 
@@ -130,6 +211,8 @@ Trains the agent contained in the instance for a given number of episodes. Will 
 ## Layers
 
 ## Activation Functions
+
+## Tensors
 
 ## Environments
 
