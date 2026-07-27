@@ -160,7 +160,7 @@ public abstract void Step(Tensor parameter, int iterations);
 ```
 ##### Parameters:
   - [Tensor](#tensors) parameter - parameter tensor to update values of
-  - int iterations - number of times the neural network's parameters have been updated
+  - int iterations - number of times the neural network's parameters have been updated - used as part of certain optimizer step functions
 ##### Purpose / Functionality:
 Abstract function declaration used by all optimizer parameter update functions.
 
@@ -200,9 +200,54 @@ public override void Step(Tensor parameter, int iterations);
 ```
 ##### Parameters:
   - [Tensor](#tensors) parameter - parameter tensor to update values of
-  - int iterations - number of times the neural network's parameters have been updated
+  - int iterations - number of times the neural network's parameters have been updated - not used for SGD optimization
 ##### Purpose / Functionality:
 Updates the parameter tensor's values based on the current stored gradients using the Stochastic Gradient Descent optimizer function.
+
+##
+### Adam - Class
+#### Overview
+Adaptive Moment Estimation optimizer. Inherits from [Optimizer](#optimizer---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Optimizers;
+```
+<br>
+
+#### Properties
+  - public float LR { get; set; } - learning rate factor applied during parameter updates
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Adam(float learningRate, float beta1 = 0.9f, float beta2 = 0.999f, float epsilon = 1e-8f,
+    float weightDecay = 0.0f) : base(learningRate);
+```
+##### Parameters:
+  - float learningRate - learning rate factor to apply during parameter updates
+  - float beta1 - exponential decay rate of first moment estimates
+  - float beta2 - exponential decay rate of second moment estimates
+  - float epsilon - epsilon value to use in calculations
+  - float weightDecay - AdamW-style weight decay rate to use
+##### Purpose / Functionality:
+Creates a new Adaptive Moment Estimation optimizer instance.
+<br>
+<br>
+
+#### Step - Function
+##### Signature:
+```
+public override void Step(Tensor parameter, int iterations);
+```
+##### Parameters:
+  - [Tensor](#tensors) parameter - parameter tensor to update values of
+  - int iterations - number of times the neural network's parameters have been updated - used to correct bias in moment estimates
+##### Purpose / Functionality:
+Updates the parameter tensor's values based on the current stored gradients using the Adaptive Moment Estimation optimizer function with AdamW-style weight decay applied.
 
 ## Cost Functions
 
