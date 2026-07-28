@@ -552,6 +552,122 @@ public virtual CostResult CalculateCostWithPriority(Tensor predictions, Tensor t
 Calculates the per-prediction losses of the given experience batch using the Softmax Cross-Entropy cost function, scales each loss by the corresponding Prioritized Experience Replay (PER) sampling weight (if weights are passed), and computes the corresponding PER sampling priorities of each experience. __Expects both predictions and targets to have a leading batch dimension.__ Used for DQN training.
 
 ## Models
+Neural Network container classes.
+
+##
+### Model - Class
+#### Overview
+Represents a complete neural network comprised of a sequence of layers. Implements IDisposable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Models;
+```
+<br>
+
+#### Properties
+  - public [Layer](#layers)[] Layers { get; private set; } - sequence of layers used by the neural network
+  - public List<[Tensor](#tensors)> Parameters { get; } - list of all parameter tensors across all of the neural network's layers
+  - public int ParameterCount { get; } - number of parameter tensors across all of the neural network's layers
+
+#### Constructor - Full Initialization
+##### Signature:
+```
+public Model(Layer[] layers, Tensor inputFormat);
+```
+##### Parameters:
+  - [Layer](#layers)[] layers - sequence of layers the neural network will contain
+  - [Tensor](#tensors) inputFormat - general format of the input the neural network will receive - should have the dimensions [batch, input dimensions] where the batch dimension can simply equal 1
+##### Purpose / Functionality:
+Creates a new sequential Model instance with the given sequence of layers and initializes all of its layers to receive the given input format. __Used to initialize a completely new neural network.___
+<br>
+<br>
+
+#### Constructor - No Initialization
+##### Signature:
+```
+public Model(Layer[] layers);
+```
+##### Parameters:
+  - [Layer](#layers)[] layers - sequence of layers the neural network will contain
+##### Purpose / Functionality:
+Creates a new sequential Model instance with the given sequence of layers. Does not initialize its layers. __Used to initialize a new neural network containing layers with already-initialized / trained parameters.__
+<br>
+<br>
+
+#### Predict - Function
+##### Signature:
+```
+public Tensor Predict(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input for the neural network to process - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+##### Returns:
+[Tensor](#tensors) containing the outputs predicted by the model for the given input.
+##### Purpose / Functionality:
+Gets the neural network's predictions for a given input. __Does not construct an Autograd graph for the forward pass.__ More performance and memory efficient for getting predictions when not training.
+<br>
+<br>
+
+#### Forward - Function
+##### Signature:
+```
+public Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input for the neural network to process - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+##### Returns:
+[Tensor](#tensors) containing the outputs predicted by the model for the given input.
+##### Purpose / Functionality:
+Gets the neural network's predictions for a given input. __Constructs a complete Autograd graph for the forward pass.__ Allows for gradients to be subsequently calculated during training.
+<br>
+<br>
+
+#### Dispose - Function
+##### Signature:
+```
+public void Dispose();
+```
+##### Purpose / Functionality:
+Frees all memory used by the neural network, its layers, and their parameter tensors, effectively deleting the instance. __Should be used whenever a Model instance is no longer being used, such as when creating a copy and discarding the original. Failure to use may lead to memory leaks.__
+<br>
+<br>
+
+#### Copy - Function
+##### Signature:
+```
+public Model Copy();
+```
+##### Returns:
+Deep-copy of the neural network containing identical parameters.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) Model instance with identical parameters to an existing instance. __Recommended to be used in conjunction with Dispose().__
+<br>
+<br>
+
+#### GetParameters - Function
+##### Signature:
+```
+public IEnumerable<Tensor> GetParameters();
+```
+##### Returns:
+IEnumerable instance containing all of the neural network's parameter tensors.
+##### Purpose / Functionality:
+Can be used to iterate through all of the parameter tensors of a neural network directly. Functionally equivalent to the Parameters property.
+<br>
+<br>
+
+#### GetTotalParameterSize - Function
+##### Signature:
+```
+public ulong GetTotalParameterSize();
+```
+##### Returns:
+Unsigned 64-bit integer representing the total number of individual values across all of the neural network's parameter tensors.
+##### Purpose / Functionality:
+Can be used to determine the overall size of a model. Primarily used to provide additional data in .nnn files.
 
 ## Layers
 
