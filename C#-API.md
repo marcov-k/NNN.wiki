@@ -249,6 +249,7 @@ public override void Step(Tensor parameter, int iterations);
 ##### Purpose / Functionality:
 Updates the parameter tensor's values based on the current stored gradients using the Adaptive Moment Estimation optimizer function with AdamW-style weight decay applied.
 
+##
 ## Cost Functions
 Classes for calculating loss values.
 
@@ -551,6 +552,7 @@ public virtual CostResult CalculateCostWithPriority(Tensor predictions, Tensor t
 ##### Purpose / Functionality:
 Calculates the per-prediction losses of the given experience batch using the Softmax Cross-Entropy cost function, scales each loss by the corresponding Prioritized Experience Replay (PER) sampling weight (if weights are passed), and computes the corresponding PER sampling priorities of each experience. __Expects both predictions and targets to have a leading batch dimension.__ Used for DQN training.
 
+##
 ## Models
 Neural Network container classes.
 
@@ -669,6 +671,7 @@ Unsigned 64-bit integer representing the total number of individual values acros
 ##### Purpose / Functionality:
 Can be used to determine the overall size of a model. Primarily used to provide additional data in .nnn files.
 
+##
 ## Layers
 
 ## Activation Functions
