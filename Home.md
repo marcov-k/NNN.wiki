@@ -10,6 +10,12 @@
   - ### [.NET Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility#net-compatibility)
   - ### [Unity Compatibility](https://github.com/marcov-k/NNN/wiki/Compatibility#unity-compatibility)
 
+- ## [Getting Started](https://github.com/marcov-k/NNN/wiki/Getting-Started)
+  - ### [Saving / Loading a Model](https://github.com/marcov-k/NNN/wiki/Getting-Started#saving--loading-a-model)
+  - ### [Training a Standard Model](https://github.com/marcov-k/NNN/wiki/Getting-Started#training-a-standard-model)
+  - ### [Training a DQN Agent](https://github.com/marcov-k/NNN/wiki/Getting-Started#training-a-dqn-agent)
+  - ### [Creating a Custom DQN Environment](https://github.com/marcov-k/NNN/wiki/Getting-Started#creating-a-custom-dqn-environment)
+
 - ## [C# API](https://github.com/marcov-k/NNN/wiki/C%23-API)
   - ### [Trainers](https://github.com/marcov-k/NNN/wiki/C%23-API#trainers)
   - ### [Optimizers](https://github.com/marcov-k/NNN/wiki/C%23-API#optimizers)
