@@ -581,7 +581,7 @@ public Model(Layer[] layers, Tensor inputFormat);
   - [Layer](#layers)[] layers - sequence of layers the neural network will contain
   - [Tensor](#tensors) inputFormat - general format of the input the neural network will receive - should have the dimensions [batch, input dimensions] where the batch dimension can simply equal 1
 ##### Purpose / Functionality:
-Creates a new sequential Model instance with the given sequence of layers and initializes all of its layers to receive the given input format. __Used to initialize a completely new neural network.___
+Creates a new sequential Model instance with the given sequence of layers and initializes all of its layers to receive the given input format. __Used to initialize a completely new neural network.__
 <br>
 <br>
 
