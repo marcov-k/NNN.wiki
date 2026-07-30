@@ -573,6 +573,7 @@ using NNNCSharp.Components.Models;
   - public [Layer](#layers)[] Layers { get; private set; } - sequence of layers used by the neural network
   - public List<[Tensor](#tensors)> Parameters { get; } - list of all parameter tensors across all of the neural network's layers
   - public int ParameterCount { get; } - number of parameter tensors across all of the neural network's layers
+<br>
 
 #### Constructor - Full Initialization
 ##### Signature:
@@ -673,7 +674,433 @@ Can be used to determine the overall size of a model. Primarily used to provide 
 
 ##
 ## Layers
+Classes representing layers of neurons in a neural network.
 
+##
+### Layer - Abstract Class
+#### Overview
+General class defining neural network layer functionality. Can be inherited from to create custom neuron layers. Implements IDisposable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Models.Layers;
+```
+<br>
+
+#### Properties
+  - public [Tensor](#tensors) Biases { get; protected set; } - bias parameter tensor of the layer
+  - public [Activation](#activation-functions) Activation { get; protected set; } - activation function used by the layer
+  - public [Tensor](#tensors) OutputFormat { get; protected set; } - format of the tensor the layer will output - will have a leading batch dimension of 1
+  - public float Dropout { get; protected set; } - parameter dropout rate of the layer
+<br>
+
+#### Constructor - Full Initialization
+##### Signature:
+```
+public Layer(Activation activation, float dropout = 0.0f);
+```
+##### Parameters:
+  - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - float dropout - parameter dropout rate to be used by the layer
+##### Purpose / Functionality:
+Serves as the primary constructor to be extended by layer subclasses.
+<br>
+<br>
+
+#### Constructor - No Initialization
+##### Signature:
+```
+public Layer();
+```
+##### Purpose / Functionality:
+Used when loading layers from .nnn files.
+<br>
+<br>
+
+#### SetUpLayer - Abstract Function
+##### Signature:
+```
+public abstract void SetUpLayer(Tensor inputFormat);
+```
+##### Parameters:
+  - [Tensor](#tensors) inputFormat - general format of the input the layer will receive - should have the dimensions [batch, input dimensions] where the batch dimension can simply equal 1
+##### Purpose / Functionality:
+Abstract function for layer subclasses to initialize their parameter tensors to accept the given input format. Must also update the layer's OutputFormat property.
+<br>
+<br>
+
+#### Forward - Abstract Function
+##### Signature:
+```
+public abstract Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+##### Returns:
+[Tensor](#tensors) containing the result of passing the input through the layer.
+##### Purpose / Functionality:
+Abstract function for layer subclasses to process inputs. __Using the Forward and Predict functions of the Model class is recommended over directly calling Forward on layers.__
+<br>
+<br>
+
+#### Dispose - Virtual Function
+##### Signature:
+```
+public virtual void Dispose();
+```
+##### Purpose / Functionality:
+Frees all memory used by the layer, and its parameter tensors, effectively deleting the instance. __Should be used whenever a Layer instance is no longer being used, such as when creating a copy and discarding the original. Failure to use may lead to memory leaks.__ Extended by layer subclasses to dispose any additional parameter tensors they introduce.
+
+#### Copy - Abstract Function
+##### Signature:
+```
+public abstract Layer Copy();
+```
+##### Returns:
+Deep-copy of the layer containing identical parameters.
+##### Purpose / Functionality:
+Abstract function for layer subclasses to implement deep-copy functionality. __Recommended to be used in conjunction with Dispose().__
+<br>
+<br>
+
+#### GetParameters - Abstract Function
+##### Signature:
+```
+public abstract IEnumerable<Tensor> GetParameters();
+```
+##### Returns:
+IEnumerable instance containing all of the layer's parameter tensors.
+##### Purpose / Functionality:
+Abstract function for layer subclasses to expose their parameter tensors in an iterable format.
+<br>
+<br>
+
+#### BuildFromData - Function
+##### Signature:
+```
+public void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Loads all of the layer's parameters from the given file stream starting at the stream's current position. Used when loading layers from .nnn files.
+<br>
+<br>
+
+#### PrintLayer - Function
+##### Signature:
+```
+public string PrintLayer(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Returns:
+String containing a human-readable summary of the layer data contained in the file stream starting at the stream's current position.
+##### Purpose / Functionality:
+Parses the layer data contained in the file stream starting at the stream's current position. Provides a human-readable summary of the data found.
+
+##
+### Dense - Class
+#### Overview
+Represents a fully connected neural network layer. Inherits from [Layer](#layer---abstract-class) and implements IDisposable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Models.Layers;
+```
+<br>
+
+#### Properties
+  - public int NeuronCount { get; private set; } - number of neurons contained in the layer
+  - public bool Flatten { get; private set; } - whether the layer flattens its input prior to processing
+  - public [Tensor](#tensors) Weights { get; private set; } - weights parameter tensor of the layer
+  - public [Tensor](#tensors) Biases { get; protected set; } - bias parameter tensor of the layer
+  - public [Activation](#activation-functions) Activation { get; protected set; } - activation function used by the layer
+  - public [Tensor](#tensors) OutputFormat { get; protected set; } - format of the tensor the layer will output - will have a leading batch dimension of 1
+  - public float Dropout { get; protected set; } - parameter dropout rate of the layer
+<br>
+
+#### Constructor - Full Initialization
+##### Signature:
+```
+public Dense(int neuronCount, Activation activation, bool flatten = false, float dropout = 0.0f)
+    : base(activation, dropout);
+```
+##### Parameters:
+  - int neuronCount - number of neurons the layer will contain
+  - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - bool flatten - whether the layer will flatten its input prior to processing
+  - float dropout - parameter dropout rate to be used by the layer
+##### Purpose / Functionality:
+Serves as the default constructor for Dense layers. Creates a new Dense layer instance with the given parameters. __Does not automatically initialize parameter tensors.__
+<br>
+<br>
+
+#### Constructor - Complete Data
+##### Signature:
+```
+public Dense(int neuronCount, Tensor weights, Tensor biases, Activation activation, bool flatten, float dropout)
+    : base(activation, dropout);
+```
+##### Parameters:
+  - int neuronCount - number of neurons the layer will contain
+  - [Tensor](#tensors) weights - weights parameter tensor to be used by the layer
+  - [Tensor](#tensors) biases - bias parameter tensor to be used by the layer
+  - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - bool flatten - whether the layer will flatten its input prior to processing
+  - float dropout - parameter dropout rate to be used by the layer
+##### Purpose / Functionality:
+Creates a new Dense layer instance with the given complete parameters. __All parameter tensors must be correctly initialized prior to the constructor being used.__ Used to create deep-copies of Dense layers.
+<br>
+<br>
+
+#### Constructor - No Initialization
+##### Signature:
+```
+public Dense();
+```
+##### Purpose / Functionality:
+Used when loading Dense layers from .nnn files.
+<br>
+<br>
+
+
+#### SetUpLayer - Overridden Function
+##### Signature:
+```
+public override void SetUpLayer(Tensor inputFormat);
+```
+##### Parameters:
+  - [Tensor](#tensors) inputFormat - general format of the input the layer will receive - should have the dimensions [batch, input dimensions] where the batch dimension can simply equal 1
+##### Purpose / Functionality:
+Initializes the layer's parameter tensors based on the given input format. Also initializes the layer's OutputFormat property.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+##### Returns:
+[Tensor](#tensors) containing the result of passing the input through the layer.
+##### Purpose / Functionality:
+Performs a matrix multiplication between the input and the layer's weights parameter tensor, and adds the layer's bias parameter tensor. __Using the Forward and Predict functions of the Model class is recommended over directly calling Forward on layers.__
+<br>
+<br>
+
+#### Dispose - Overridden Function
+##### Signature:
+```
+public override void Dispose();
+```
+##### Purpose / Functionality:
+Frees all memory used by the layer, and its parameter tensors, effectively deleting the instance. __Should be used whenever a Layer instance is no longer being used, such as when creating a copy and discarding the original. Failure to use may lead to memory leaks.__
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Layer Copy();
+```
+##### Returns:
+Deep-copy of the layer containing identical parameters.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) layer instance with identical parameters to an existing instance. __Recommended to be used in conjunction with Dispose().__
+<br>
+<br>
+
+#### GetParameters - Overridden Function
+##### Signature:
+```
+public override IEnumerable<Tensor> GetParameters();
+```
+##### Returns:
+IEnumerable instance containing all of the layer's parameter tensors.
+##### Purpose / Functionality:
+Can be used to iterate through all of the parameter tensors of a Dense layer.
+<br>
+<br>
+
+#### BuildFromData - Function
+##### Signature:
+```
+public void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Loads all of the layer's parameters from the given file stream starting at the stream's current position. Used when loading layers from .nnn files.
+<br>
+<br>
+
+#### PrintLayer - Function
+##### Signature:
+```
+public string PrintLayer(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Returns:
+String containing a human-readable summary of the layer data contained in the file stream starting at the stream's current position.
+##### Purpose / Functionality:
+Parses the layer data contained in the file stream starting at the stream's current position. Provides a human-readable summary of the data found.
+
+##
+### Conv - Class
+#### Overview
+Represents a convolutional neural network layer. Inherits from [Layer](#layer---abstract-class) and implements IDisposable.
+<br>
+<br>
+
+#### Properties
+  - public int FilterCount { get; private set; } - number of filters in the layer
+  - public int[] KernelDims { get; private set; } - dimensions of the layer's kernels
+  - public [Tensor](#tensors) Kernels { get; private set; } - kernels parameter tensor of the layer
+  - public [Tensor](#tensors) Biases { get; protected set; } - bias parameter tensor of the layer
+  - public [Activation](#activation-functions) Activation { get; protected set; } - activation function used by the layer
+  - public [Tensor](#tensors) OutputFormat { get; protected set; } - format of the tensor the layer will output - will have a leading batch dimension of 1
+  - public float Dropout { get; protected set; } - spatial parameter dropout rate used by the layer
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Models.Layers;
+```
+<br>
+
+#### Constructor - Full Initialization
+##### Signature:
+```
+public Conv(int filterCount, int[] kernelDims, Activation activation, float dropout = 0.0f)
+    : base(activation, dropout);
+```
+##### Parameters:
+  - int filterCount - number of filters the layer will contain
+  - int[] kernelDims - kernel dimensions to be used by the layer
+  - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - float dropout - spatial parameter dropout rate to be used by the layer
+##### Purpose / Functionality:
+Serves as the default constructor for Conv layers. Creates a new Conv layer instance with the given parameters. __Does not automatically initialize parameter tensors.__
+<br>
+<br>
+
+#### Constructor - Complete Data
+##### Signature:
+```
+public Conv(int filterCount, int[] kernelDims, Tensor kernels, Tensor biases, Activation activation, float dropout)
+    : base(activation, dropout);
+```
+##### Parameters:
+  - int filterCount - number of filters the layer will contain
+  - int[] kernelDims - kernel dimensions to be used by the layer
+  - [Tensor](#tensors) kernels - kernels parameter tensor to be used by the layer
+  - [Tensor](#biases) biases - bias parameter tensor to be used by the layer
+  - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - float dropout - spatial parameter dropout rate to be used by the layer
+##### Purpose / Functionality:
+Creates a new Conv layer instance with the given complete parameters. __All parameter tensors must be correctly initialized prior to the constructor being used.__ Used to create deep-copies of Conv layers.
+<br>
+<br>
+
+#### Constructor - No Initialization
+##### Signature:
+```
+public Conv();
+```
+##### Purpose / Functionality:
+Used when loading Conv layers from .nnn files.
+<br>
+<br>
+
+#### SetUpLayer - Overridden Function
+##### Signature:
+```
+public override void SetUpLayer(Tensor inputFormat);
+```
+##### Parameters:
+  - [Tensor](#tensors) inputFormat - general format of the input the layer will receive - should have the dimensions [batch, input dimensions] where the batch dimension can simply equal 1
+##### Purpose / Functionality:
+Initializes the layer's parameter tensors based on the given input format. Also initializes the layer's OutputFormat property.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+##### Returns:
+[Tensor](#tensors) containing the result of passing the input through the layer.
+##### Purpose / Functionality:
+Performs a convolution between the input and the layer's kernels parameter tensor, and adds the layer's bias parameter tensor. __Using the Forward and Predict functions of the Model class is recommended over directly calling Forward on layers.__
+<br>
+<br>
+
+#### Dispose - Overridden Function
+##### Signature:
+```
+public override void Dispose();
+```
+##### Purpose / Functionality:
+Frees all memory used by the layer, and its parameter tensors, effectively deleting the instance. __Should be used whenever a Layer instance is no longer being used, such as when creating a copy and discarding the original. Failure to use may lead to memory leaks.__
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Layer Copy();
+```
+##### Returns:
+Deep-copy of the layer containing identical parameters.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) layer instance with identical parameters to an existing instance. __Recommended to be used in conjunction with Dispose().__
+<br>
+<br>
+
+#### GetParameters - Overridden Function
+##### Signature:
+```
+public override IEnumerable<Tensor> GetParameters();
+```
+##### Returns:
+IEnumerable instance containing all of the layer's parameter tensors.
+##### Purpose / Functionality:
+Can be used to iterate through all of the parameter tensors of a Conv layer.
+<br>
+<br>
+
+#### BuildFromData - Function
+##### Signature:
+```
+public void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Loads all of the layer's parameters from the given file stream starting at the stream's current position. Used when loading layers from .nnn files.
+<br>
+<br>
+
+#### PrintLayer - Function
+##### Signature:
+```
+public string PrintLayer(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Returns:
+String containing a human-readable summary of the layer data contained in the file stream starting at the stream's current position.
+##### Purpose / Functionality:
+Parses the layer data contained in the file stream starting at the stream's current position. Provides a human-readable summary of the data found.
+
+##
 ## Activation Functions
 
 ## Tensors
