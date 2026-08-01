@@ -1102,7 +1102,516 @@ Parses the layer data contained in the file stream starting at the stream's curr
 
 ##
 ## Activation Functions
+Classes providing neural network activation functions.
 
+##
+### Activation - Abstract Class
+#### Overview
+Base class defining activation function functionality and signatures. Can be inherited from to create custom activation functions.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Activations;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Activation();
+```
+##### Purpose / Functionality:
+Serves as the default constructor for all activation functions.
+<br>
+<br>
+
+#### Forward - Abstract Function
+##### Signature:
+```
+public abstract Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the activation function to the input.
+##### Purpose / Functionality:
+Abstract function for activation subclasses to implement their activation function logic.
+<br>
+<br>
+
+#### Copy - Abstract Function
+##### Signature:
+```
+public abstract Activation Copy();
+```
+##### Returns:
+Deep-copy of the activation function.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of an activation function with identical parameters.
+<br>
+<br>
+
+#### BuildFromData - Virtual Function
+##### Signature:
+```
+public virtual void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Loads all of the activation's parameters from the given file stream starting at the stream's current position. Used when loading activations from .nnn files. __Has no effect unless the specific activation function subclass requires parameters to be loaded from the file.__
+<br>
+<br>
+
+#### PrintActivation - Virtual Function
+##### Signature:
+```
+public virtual string PrintActivation(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Returns:
+String containing a human-readable summary of the activation data contained in the file stream starting at the stream's current position.
+##### Purpose / Functionality:
+Parses the activation data contained in the file stream starting at the stream's current position. Provides a human-readable summary of the data found. __Returns an empty string unless the specific activation function subclass includes parameters.__
+
+##
+### Linear - Class
+#### Overview
+Represents the linear activation function - equivalent to not applying any activation function. Inherits from [Activation](#activation---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Activations;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Linear();
+```
+##### Purpose / Functionality:
+Creates a new Linear activation function instance.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply the linear activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the linear activation function to the input.
+##### Purpose / Functionality:
+Used to apply the linear activation function to an input while retaining autograd graph connections.
+<br>
+<br>
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Activation Copy();
+```
+##### Returns:
+Deep-copy of the Linear activation function instance.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of a Linear activation function.
+<br>
+<br>
+
+#### BuildFromData - Virtual Function
+##### Signature:
+```
+public virtual void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Has no effect due to the Linear activation function not including parameters.__
+<br>
+<br>
+
+#### PrintActivation - Virtual Function
+##### Signature:
+```
+public virtual string PrintActivation(FileStream stream);
+```
+##### Returns:
+An empty string due to the Linear activation function not including parameters.
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Returns an empty string due to the Linear activation function not including parameters.__
+
+##
+### Sigmoid - Class
+#### Overview
+Represents the sigmoid activation function. Inherits from [Activation](#activation---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Activations;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Sigmoid();
+```
+##### Purpose / Functionality:
+Creates a new Sigmoid activation function instance.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply the sigmoid activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the sigmoid activation function to the input.
+##### Purpose / Functionality:
+Used to apply the sigmoid activation function to an input.
+<br>
+<br>
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Activation Copy();
+```
+##### Returns:
+Deep-copy of the Sigmoid activation function instance.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of a Sigmoid activation function.
+<br>
+<br>
+
+#### BuildFromData - Virtual Function
+##### Signature:
+```
+public virtual void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Has no effect due to the Sigmoid activation function not including parameters.__
+<br>
+<br>
+
+#### PrintActivation - Virtual Function
+##### Signature:
+```
+public virtual string PrintActivation(FileStream stream);
+```
+##### Returns:
+An empty string due to the Sigmoid activation function not including parameters.
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Returns an empty string due to the Sigmoid activation function not including parameters.__
+
+##
+### Tanh - Class
+#### Overview
+Represents the hyperbolic tangent activation function. Inherits from [Activation](#activation---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Activations;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Tanh();
+```
+##### Purpose / Functionality:
+Creates a new Tanh activation function instance.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply the hyperbolic tangent activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the hyperbolic tangent activation function to the input.
+##### Purpose / Functionality:
+Used to apply the hyperbolic tangent activation function to an input.
+<br>
+<br>
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Activation Copy();
+```
+##### Returns:
+Deep-copy of the Tanh activation function instance.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of a Tanh activation function.
+<br>
+<br>
+
+#### BuildFromData - Virtual Function
+##### Signature:
+```
+public virtual void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Has no effect due to the Tanh activation function not including parameters.__
+<br>
+<br>
+
+#### PrintActivation - Virtual Function
+##### Signature:
+```
+public virtual string PrintActivation(FileStream stream);
+```
+##### Returns:
+An empty string due to the Tanh activation function not including parameters.
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Returns an empty string due to the Tanh activation function not including parameters.__
+
+##
+### ReLU - Class
+#### Overview
+Represents the Rectified Linear Unit activation function. Inherits from [Activation](#activation---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Activations;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public ReLU();
+```
+##### Purpose / Functionality:
+Creates a new ReLU activation function instance.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply the Rectified Linear Unit activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the Rectified Linear Unit activation function to the input.
+##### Purpose / Functionality:
+Used to apply the Rectified Linear Unit activation function to an input.
+<br>
+<br>
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Activation Copy();
+```
+##### Returns:
+Deep-copy of the ReLU activation function instance.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of a ReLU activation function.
+<br>
+<br>
+
+#### BuildFromData - Virtual Function
+##### Signature:
+```
+public virtual void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Has no effect due to the ReLU activation function not including parameters.__
+<br>
+<br>
+
+#### PrintActivation - Virtual Function
+##### Signature:
+```
+public virtual string PrintActivation(FileStream stream);
+```
+##### Returns:
+An empty string due to the ReLU activation function not including parameters.
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Returns an empty string due to the ReLU activation function not including parameters.__
+
+##
+### LeakyReLU - Class
+#### Overview
+Represents the Leaky Rectified Linear Unit activation function. Inherits from [Activation](#activation---abstract-class).
+<br>
+<br>
+
+#### Constructor - Full Initialization
+##### Signature:
+```
+public LeakyReLU(float tau = 0.05f);
+```
+##### Parameters:
+  - float tau - tau (factor) parameter to be used by the Leaky Rectified Linear Unit activation function
+##### Purpose / Functionality:
+Creates a new LeakyReLU instance with its tau parameter initialized.
+<br>
+<br>
+
+#### Constructor - No Initialization
+##### Signature:
+```
+public LeakyReLU();
+```
+##### Purpose / Functionality:
+Used when loading LeakyReLU activation functions from .nnn files.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply the Leaky Rectified Linear Unit activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the Leaky Rectified Linear Unit activation function to the input.
+##### Purpose / Functionality:
+Used to apply the Leaky Rectified Linear Unit activation function to an input.
+<br>
+<br>
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Activation Copy();
+```
+##### Returns:
+Deep-copy of the LeakyReLU activation function instance.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of a LeakyReLU activation function.
+<br>
+<br>
+
+#### BuildFromData - Overridden Function
+##### Signature:
+```
+public override void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Loads all of the activation's parameters from the given file stream starting at the stream's current position. Used when loading activations from .nnn files.
+<br>
+<br>
+
+#### PrintActivation - Overridden Function
+##### Signature:
+```
+public override string PrintActivation(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Returns:
+String containing a human-readable summary of the activation data contained in the file stream starting at the stream's current position.
+##### Purpose / Functionality:
+Parses the activation data contained in the file stream starting at the stream's current position. Provides a human-readable summary of the data found.
+
+##
+### Softmax - Class
+#### Overview
+Represents the softmax activation function. Inherits from [Activation](#activation---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Activations;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Softmax();
+```
+##### Purpose / Functionality:
+Creates a new Softmax activation function instance.
+<br>
+<br>
+
+#### Forward - Overridden Function
+##### Signature:
+```
+public override Tensor Forward(Tensor input);
+```
+##### Parameters:
+  - [Tensor](#tensors) input - input tensor to apply the softmax activation function to
+##### Returns:
+[Tensor](#tensors) containing the result of applying the softmax activation function to the input.
+##### Purpose / Functionality:
+Used to apply the softmax activation function to an input.
+<br>
+<br>
+
+#### Copy - Overridden Function
+##### Signature:
+```
+public override Activation Copy();
+```
+##### Returns:
+Deep-copy of the Softmax activation function instance.
+##### Purpose / Functionality:
+Can be used to create a new (deep-copy) instance of a Softmax activation function.
+<br>
+<br>
+
+#### BuildFromData - Virtual Function
+##### Signature:
+```
+public virtual void BuildFromData(FileStream stream);
+```
+##### Parameters:
+  - FileStream stream - file stream from which to read data
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Has no effect due to the Softmax activation function not including parameters.__
+<br>
+<br>
+
+#### PrintActivation - Virtual Function
+##### Signature:
+```
+public virtual string PrintActivation(FileStream stream);
+```
+##### Returns:
+An empty string due to the Softmax activation function not including parameters.
+##### Purpose / Functionality:
+Inherited from parent [Activation](#activation---abstract-class) class. __Returns an empty string due to the Softmax activation function not including parameters.__
+
+##
 ## Tensors
 
 ## Environments
