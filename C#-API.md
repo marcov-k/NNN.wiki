@@ -2353,6 +2353,389 @@ Determines whether two dimensions spans are exactly identical.
 
 ##
 ## Environments
+Classes representing reinforcement learning (RL) training environments.
+
+##
+### DQNEnvironment - Abstract Class
+#### Overview
+Base class defining Deep Q-Learning (DQN) training environment functionality and sigantures. Can be inherited from to create custom DQN training environments.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.DQNEnvironments;
+```
+<br>
+
+#### Properties
+  - public int StateSize { get; } - total number of elements in the environment's state representation
+  - public [Tensor](#tensors) StateFormat { get; } - tensor representing the format of the environment's state tensor - will have a leading dimension of 1 to represent the batch dimension
+  - public int ActionCount { get; } - number of discrete actions which can be taken in the environment
+  - public string EnvironmentName { get; } - display name of the environment
+<br>
+
+#### Constructor
+##### Signature:
+```
+public DQNEnvironment();
+```
+##### Purpose / Functionality:
+Serves as the default constructor for all DQN environments.
+<br>
+<br>
+
+#### GetState - Abstract Function
+##### Signature:
+```
+public abstract Tensor GetState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current state of the environment.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to return their current state.
+<br>
+<br>
+
+#### GetNormalizedState - Abstract Function
+##### Signature:
+```
+public abstract Tensor GetNormalizedState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current normalized state of the environment.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to return their current state normalized for processing by neural network DQN agents.
+<br>
+<br>
+
+#### Reset - Abstract Function
+##### Signature:
+```
+public abstract void Reset();
+```
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to implement logic for resetting their internal state.
+<br>
+<br>
+
+#### Step - Abstract Function
+##### Signature:
+```
+public abstract (float reward, Tensor nextState, bool done) Step(int action, int steps);
+```
+##### Parameters:
+  - int action - index of the action to take
+  - int steps - number of steps which have been taken in the current episode
+##### Returns:
+Reward incrued by the given action, [Tensor](#tensors) containing the normalized state after the action was taken, and whether the current DQn training episode has ended.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to implement their step logic.
+<br>
+<br>
+
+#### ValidAction - Abstract Function
+##### Signature:
+```
+public abstract bool ValidAction(int action, Tensor? state = null);
+```
+##### Parameters:
+  - int action - index of the action to check validity of
+  - [Tensor](#tensors)? state - optional state in which to verify action validity - defaults to environment's current state
+##### Returns:
+Whether the given action is valid in the given state.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to implement their action validation logic.
+<br>
+<br>
+
+#### PickAgentAction - Abstract Function
+##### Signature:
+```
+public abstract int PickAgentAction(Tensor qValues, Tensor? state = null);
+```
+##### Parameters:
+  - [Tensor](#tensors) qValues - Q-Values predicted by the agent
+  - [Tensor](#tensors)? state - optional state for which to select agent action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to implement their agent action selection logic.
+<br>
+<br>
+
+#### PickRandomAction - Abstract Function
+##### Signature:
+```
+public abstract int PickRandomAction();
+```
+##### Returns:
+Index of a random valid action for the environment's current state.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to implement their random action selection logic.
+<br>
+<br>
+
+#### TestTrainingProgress - Abstract Function
+##### Signature:
+```
+public abstract float TestTrainingProgress(Model agent, int testEpisodes);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to test performance of
+  - int testEpisodes - number of test episodes to run
+##### Returns:
+Average performance of the agent across all test episodes.
+##### Purpose / Functionality:
+Abstract function for DQN environment subclasses to implement their performance evaluation logic.
+<br>
+<br>
+
+#### Render - Virtual Function
+##### Signature:
+```
+public virtual void Render(Episode episode, int step);
+```
+##### Parameters:
+  - [Episode](#episode---record) episode - episode from which to render state
+  - int step - index of the step to render from the given episode
+##### Purpose / Functionality:
+Can be used to render steps in a past episode generated by the DQN environment. Allows DQN environment subclasses with simple to represent states to render past states in the logging output. __Does nothing unless overridden.__
+<br>
+<br>
+
+#### PlayDemo - Virtual Function
+##### Signature:
+```
+public virtual void PlayDemo();
+```
+##### Purpose / Functionality:
+Plays the DQN environment's dedicated demonstration. Allows DQN environment subclasses to implement fully encapsulated demonstrations. __Not required for training functionality. Throws a NotImplementedException unless overridden.__
+
+##
+### ISelfPlay - Interface
+#### Overview
+Interface for Deep Q-Learning (DQN) training environments which require the agent to play against itself during training.
+<br>
+<br>
+
+#### Properties
+  - public bool AgentTurn { get; set; } - whether it is the training agent's turn to act
+  - public int OpponentCount { get; set; } - number of opponent agents currently stored
+  - public int OpponentIndex { get; set; } - index of the currently selected opponent agent - values > OpponentCount indicate a randomly-acting opponent
+  - public Random Random { get; init; } - Random instance used by the instance
+<br>
+
+#### GetAgentAction - Interface Function
+##### Signature:
+```
+public int GetAgentAction(Model agent, Tensor? state = null);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to select action with
+  - [Tensor](#tensors)? state - optional state for which to select action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value predicted by the agent.
+##### Purpose / Functionality:
+Interface function which all self-play DQN environments are required to implement.
+<br>
+<br>
+
+#### PickAgentAction - Interface Function
+##### Signature:
+```
+public int PickAgentAction(Tensor qValues, Tensor? state = null);
+```
+##### Parameters:
+  - [Tensor](#tensors) qValues - Q-Values predicted by the agent
+  - [Tensor](#tensors)? state - optional state for which to select action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value.
+##### Purpose / Functionality:
+Interface function which all self-play DQN environments are required to implement. Also part of the standard [DQNEnvironment](#dqnenvironment---abstract-class) abstract class.
+<br>
+<br>
+
+#### PickRandomAction - Interface Function
+##### Signature:
+```
+public int PickRandomAction();
+```
+##### Returns:
+Index of a random valid action for the environment's current state.
+##### Purpose / Functionality:
+Interface function which all self-play DQN environments are required to implement. Also part of the standard [DQNEnvironment](#dqnenvironment---abstract-class) abstract class.
+
+##
+### MovementGrid2D - Class
+#### Overview
+Class representing a 2D movement grid Deep Q-Learning (DQN) environment. Inherits from [DQNEnvironment](#dqnenvironment---abstract-class).
+<br>
+<br>
+
+#### Properties
+  - public int StateSize { get; } - total number of elements in the environment's state representation
+  - public [Tensor](#tensors) StateFormat { get; } - tensor representing the format of the environment's state tensor - will have a leading dimension of 1 to represent the batch dimension - includes 4 inputs: agent x-position, agent y-position, target x-position, target y-position
+  - public int ActionCount { get; } - number of discrete actions which can be taken in the environment - includes 4 actions: left, up, right, down
+  - public string EnvironmentName { get; } - display name of the environment
+<br>
+
+#### Constructor
+##### Signature:
+```
+public MovementGrid2D(int xMin, int xMax, int yMin, int yMax, int maxSteps = 50);
+```
+##### Parameters:
+  - int xMin - lowest X-coordinate for the grid to have
+  - int xMax - highest X-coordinate for the grid to have
+  - int yMin - lowest Y-coordinate for the grid to have
+  - int yMax - highest Y-coordinate for the grid to have
+  - int maxSteps - maximum number of steps the agent will be allowed to take before timing out
+##### Purpose / Functionality:
+Creates a new MovementGrid2D DQN environment instance and prepares it for the first training episode.
+<br>
+<br>
+
+#### GetState - Overridden Function
+##### Signature:
+```
+public override Tensor GetState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current state of the environment.
+##### Purpose / Functionality:
+Can be used to get the current state of the movement grid DQN environment.
+<br>
+<br>
+
+#### GetNormalizedState - Overridden Function
+##### Signature:
+```
+public override Tensor GetNormalizedState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current normalized state of the environment.
+##### Purpose / Functionality:
+Can be used to get the current state of the movement grid DQN environment normalized based on grid size for processing by neural network agents.
+<br>
+<br>
+
+#### Reset - Overridden Function
+##### Signature:
+```
+public override void Reset();
+```
+##### Purpose / Functionality:
+Resets the movement grid DQN environment and initializes random agent and target positions.
+<br>
+<br>
+
+#### Step - Overridden Function
+##### Signature:
+```
+public override (float reward, Tensor nextState, bool done) Step(int action, int steps);
+```
+##### Parameters:
+  - int action - index of the action to take
+  - int steps - number of steps which have been taken in the current episode
+##### Returns:
+Reward incrued by the given action, [Tensor](#tensors) containing the normalized state after the action was taken, and whether the current DQn training episode has ended.
+##### Purpose / Functionality:
+Moves the agent's x- and y-position coordinates based on the given action.
+<br>
+<br>
+
+#### ValidAction - Overridden Function
+##### Signature:
+```
+public override bool ValidAction(int action, Tensor? state = null);
+```
+##### Parameters:
+  - int action - index of the action to check validity of
+  - [Tensor](#tensors)? state - optional state in which to verify action validity - defaults to environment's current state
+##### Returns:
+Whether the given action is valid in the given state.
+##### Purpose / Functionality:
+Always returns true due to the movement grid DQN environment action space never having invalid actions.
+<br>
+<br>
+
+#### PickAgentAction - Overridden Function
+##### Signature:
+```
+public override int PickAgentAction(Tensor qValues, Tensor? state = null);
+```
+##### Parameters:
+  - [Tensor](#tensors) qValues - Q-Values predicted by the agent
+  - [Tensor](#tensors)? state - optional state for which to select agent action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value.
+##### Purpose / Functionality:
+Always returns true due to the movement grid DQN environment action space never having invalid actions.
+<br>
+<br>
+
+#### PickRandomAction - Overridden Function
+##### Signature:
+```
+public override int PickRandomAction();
+```
+##### Returns:
+Index of a random valid action for the environment's current state.
+##### Purpose / Functionality:
+Returns a fully random action due to the movement grid DQN environment action space never having invalid actions.
+<br>
+<br>
+
+#### TestTrainingProgress - Overridden Function
+##### Signature:
+```
+public override float TestTrainingProgress(Model agent, int testEpisodes);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to test performance of
+  - int testEpisodes - number of test episodes to run
+##### Returns:
+Average performance of the agent across all test episodes.
+##### Purpose / Functionality:
+Measures the percentage of episodes in which the agent successfully reaches the target over the course of the given number of randomly initialized test episodes.
+<br>
+<br>
+
+#### Render - Overridden Function
+##### Signature:
+```
+public override void Render(Episode episode, int step);
+```
+##### Parameters:
+  - [Episode](#episode---record) episode - episode from which to render state
+  - int step - index of the step to render from the given episode
+##### Purpose / Functionality:
+Can be used to render steps in a past episode generated by the DQN environment.
+<br>
+<br>
+
+#### PlayDemo - Overridden Function
+##### Signature:
+```
+public override void PlayDemo();
+```
+##### Purpose / Functionality:
+Plays the DQN environment's dedicated demonstration.
+<br>
+<br>
+
+#### Run - Function
+##### Signature:
+```
+public bool Run(Model agent);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to use
+##### Returns:
+Whether the agent successfully reached the target before timing out.
+##### Purpose / Functionality:
+Runs a single episode with the given agent.
 
 ## Buffers / Records
 
