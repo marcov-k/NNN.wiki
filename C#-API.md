@@ -1,4 +1,4 @@
-Complete C# API documentation - only shows publicly exposed classes, functions, and properties.<br>
+Complete C# API documentation - only shows publicly exposed classes, functions, interfaces, and properties.<br>
 Also refer to the [Mathematical Definitions Documentation](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions) for the exact formulas used by the API's functions.
 ##
 
@@ -2519,11 +2519,17 @@ Interface for Deep Q-Learning (DQN) training environments which require the agen
 <br>
 <br>
 
+#### Using Directive
+```
+using NNNCSharp.Components.DQNEnvironments;
+```
+<br>
+
 #### Properties
   - public bool AgentTurn { get; set; } - whether it is the training agent's turn to act
   - public int OpponentCount { get; set; } - number of opponent agents currently stored
-  - public int OpponentIndex { get; set; } - index of the currently selected opponent agent - values > OpponentCount indicate a randomly-acting opponent
-  - public Random Random { get; init; } - Random instance used by the instance
+  - public int OpponentIndex { get; set; } - index of the currently selected opponent agent - values >= OpponentCount indicate a randomly-acting opponent
+  - public Random Random { get; init; } - Random instance used by the environment instance
 <br>
 
 #### GetAgentAction - Interface Function
@@ -2571,6 +2577,12 @@ Interface function which all self-play DQN environments are required to implemen
 #### Overview
 Class representing a 2D movement grid Deep Q-Learning (DQN) environment. Inherits from [DQNEnvironment](#dqnenvironment---abstract-class).
 <br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.DQNEnvironments;
+```
 <br>
 
 #### Properties
@@ -2671,7 +2683,7 @@ public override int PickAgentAction(Tensor qValues, Tensor? state = null);
 ##### Returns:
 Index of the valid action with the highest Q-Value.
 ##### Purpose / Functionality:
-Always returns true due to the movement grid DQN environment action space never having invalid actions.
+Always the action index with the highest Q-Value due to the movement grid DQN environment action space never having invalid actions.
 <br>
 <br>
 
@@ -2736,6 +2748,197 @@ public bool Run(Model agent);
 Whether the agent successfully reached the target before timing out.
 ##### Purpose / Functionality:
 Runs a single episode with the given agent.
+
+##
+### TicTacToe - Class
+#### Overview
+Class representing a Tic-Tac-Toe Deep Q-Learning (DQN) training environment. Inherits from [DQNEnvironment](#dqnenvironment---abstract-class) and implements [ISelfPlay](#iselfplay---interface).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.DQNEnvironments;
+```
+<br>
+
+#### Properties
+  - public int StateSize { get; } - total number of elements in the environment's state representation
+  - public [Tensor](#tensors) StateFormat { get; } - tensor representing the format of the environment's state tensor - will have a leading dimension of 1 to represent the batch dimension - 9 board positions ordered linearly (row-major), whether X or O is to move
+  - public int ActionCount { get; } - number of discrete actions which can be taken in the environment - 1 for each board position
+  - public string EnvironmentName { get; } - display name of the environment
+  - public bool AgentTurn { get; set; } - whether it is the training agent's turn to act
+  - public int OpponentCount { get; set; } - number of opponent agents currently stored
+  - public int OpponentIndex { get; set; } - index of the currently selected opponent agent - values >= OpponentCount indicate a randomly-acting opponent
+  - public Random Random { get; init; } - Rnadom instance used by the environment instance
+<br>
+
+#### Constructor
+##### Signature:
+```
+public TicTacToe();
+```
+##### Purpose / Functionality:
+Creates a new TicTacToe DQN environment instance.
+<br>
+<br>
+
+#### GetState - Overridden Function
+##### Signature:
+```
+public override Tensor GetState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current state of the environment.
+##### Purpose / Functionality:
+Can be used to get the current state of the TicTacToe DQN environment.
+<br>
+<br>
+
+#### GetNormalizedState - Overridden Function
+##### Signature:
+```
+public override Tensor GetNormalizedState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current normalized state of the environment.
+##### Purpose / Functionality:
+Can be used to get the current state of the TicTacToe DQN environment normalized for processing by neural network agents.
+<br>
+<br>
+
+#### Reset - Overridden Function
+##### Signature:
+```
+public override void Reset();
+```
+##### Purpose / Functionality:
+Resets the TicTacToe DQN environment and prepares a new game.
+<br>
+<br>
+
+#### Step - Overridden Function
+##### Signature:
+```
+public override (float reward, Tensor nextState, bool done) Step(int action, int steps);
+```
+##### Parameters:
+  - int action - index of the action to take
+  - int steps - number of steps which have been taken in the current episode
+##### Returns:
+Reward incrued by the given action, [Tensor](#tensors) containing the normalized state after the action was taken, and whether the current DQn training episode has ended.
+##### Purpose / Functionality:
+Places the corresponding X/O in the position indicated by the action.
+<br>
+<br>
+
+#### ValidAction - Overridden Function
+##### Signature:
+```
+public override bool ValidAction(int action, Tensor? state = null);
+```
+##### Parameters:
+  - int action - index of the action to check validity of
+  - [Tensor](#tensors)? state - optional state in which to verify action validity - defaults to environment's current state
+##### Returns:
+Whether the given action is valid in the given state.
+##### Purpose / Functionality:
+Checks whether the position corresponding to the action is empty.
+<br>
+<br>
+
+#### GetAgentAction - Function
+##### Signature:
+```
+public int GetAgentAction(Model agent, Tensor? state = null);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to select action with
+  - [Tensor](#tensors)? state - optional state for which to select action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value predicted by the agent.
+##### Purpose / Functionality:
+Uses the agent to select the highest Q-Value action index corresponding to an empty position.
+<br>
+<br>
+
+#### PickAgentAction - Overridden Function
+##### Signature:
+```
+public override int PickAgentAction(Tensor qValues, Tensor? state = null);
+```
+##### Parameters:
+  - [Tensor](#tensors) qValues - Q-Values predicted by the agent
+  - [Tensor](#tensors)? state - optional state for which to select agent action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value.
+##### Purpose / Functionality:
+Returns the highest Q-Value action index corresponding to an empty position.
+<br>
+<br>
+
+#### PickRandomAction - Overridden Function
+##### Signature:
+```
+public override int PickRandomAction();
+```
+##### Returns:
+Index of a random valid action for the environment's current state.
+##### Purpose / Functionality:
+Returns the idnex of a random action corresponding to an empty position.
+<br>
+<br>
+
+#### TestTrainingProgress - Overridden Function
+##### Signature:
+```
+public override float TestTrainingProgress(Model agent, int testEpisodes);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to test performance of
+  - int testEpisodes - number of test episodes to run
+##### Returns:
+Average performance of the agent across all test episodes.
+##### Purpose / Functionality:
+Measures the percentage of episodes in which the agent either won or tied against a randomly acting opponent over the course of the given number of test episodes.
+<br>
+<br>
+
+#### Render - Overridden Function
+##### Signature:
+```
+public override void Render(Episode episode, int step);
+```
+##### Parameters:
+  - [Episode](#episode---record) episode - episode from which to render state
+  - int step - index of the step to render from the given episode
+##### Purpose / Functionality:
+Can be used to render steps in a past episode generated by the DQN environment.
+<br>
+<br>
+
+#### PlayDemo - Overridden Function
+##### Signature:
+```
+public override void PlayDemo();
+```
+##### Purpose / Functionality:
+Plays the DQN environment's dedicated demonstration.
+
+##
+### Snake - Class
+#### Overview
+Class representing a Snake (game) Deep Q-Learning (DQN) training environment. Inherits from [DQNEnvironment](#dqnenvironment---abstract-class).
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.DQNEnvironments;
+```
+<br>
+
+#### Properties
 
 ## Buffers / Records
 
