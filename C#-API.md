@@ -606,7 +606,7 @@ Creates a new sequential Model instance with the given sequence of layers. Does 
 public Tensor Predict(Tensor input);
 ```
 ##### Parameters:
-  - [Tensor](#tensors) input - input for the neural network to process - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+  - [Tensor](#tensors) input - input for the neural network to process - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---static-function))
 ##### Returns:
 [Tensor](#tensors) containing the outputs predicted by the model for the given input.
 ##### Purpose / Functionality:
@@ -620,7 +620,7 @@ Gets the neural network's predictions for a given input. __Does not construct an
 public Tensor Forward(Tensor input);
 ```
 ##### Parameters:
-  - [Tensor](#tensors) input - input for the neural network to process - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+  - [Tensor](#tensors) input - input for the neural network to process - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---static-function))
 ##### Returns:
 [Tensor](#tensors) containing the outputs predicted by the model for the given input.
 ##### Purpose / Functionality:
@@ -737,7 +737,7 @@ Abstract function for layer subclasses to initialize their parameter tensors to 
 public abstract Tensor Forward(Tensor input);
 ```
 ##### Parameters:
-  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---static-function))
 ##### Returns:
 [Tensor](#tensors) containing the result of passing the input through the layer.
 ##### Purpose / Functionality:
@@ -887,7 +887,7 @@ Initializes the layer's parameter tensors based on the given input format. Also 
 public override Tensor Forward(Tensor input);
 ```
 ##### Parameters:
-  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---static-function))
 ##### Returns:
 [Tensor](#tensors) containing the result of passing the input through the layer.
 ##### Purpose / Functionality:
@@ -1036,7 +1036,7 @@ Initializes the layer's parameter tensors based on the given input format. Also 
 public override Tensor Forward(Tensor input);
 ```
 ##### Parameters:
-  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---function))
+  - [Tensor](#tensors) input - input to be processed by the layer - must match the input format dimensions provided during Model initialization - requires a batch dimension of 1 if processing a single input (consider using [Tensor.WrapBatch()](#wrapbatch---static-function))
 ##### Returns:
 [Tensor](#tensors) containing the result of passing the input through the layer.
 ##### Purpose / Functionality:
@@ -1613,7 +1613,745 @@ Inherited from parent [Activation](#activation---abstract-class) class. __Return
 
 ##
 ## Tensors
+Tensor data structure and functionality, and autograd engine functionality.
 
+##
+### Tensor - Sealed Class
+#### Overview
+Class representing a tensor data structure and implementing all of the related functionality. Wraps a native C++ tensor instance. Implements IDisposable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Autodiff;
+```
+<br>
+
+#### Properties
+  - public int Rank { get; } - number of dimensions of the tensor
+  - public Span<int> Dimensions { get; } - span over the dimensions array of the tensor
+  - public Span<int> Strides { get; } - span over the spatial strides array of the tensor
+  - public int ElementCount { get; } - total number of elements contained in the tensor
+  - public int GradCount { get; } - total number of gradient values contained in the tensor
+  - public Span<float> Data { get; } - underlying linear data array of the tensor (row-major)
+  - public Span<float> Grad { get; } - underlying linear array of gradient values of the tensor (row-major)
+  - public bool RequiresGrad { get; set; } - whether the tensor must be included in gradient caculations
+  - public static bool LogDebug { set; } - whether the native C++ tensor implementation should write logs to the console - reserved for debugging purposes
+  - public static bool Inference { get; set; } - whether the native C++ autograd engine is in inference mode - skips autograd graph construction when true
+<br>
+
+#### Initialization
+##
+
+##### Constructor - Standard Initialization
+###### Signature:
+```
+public Tensor(int[] dims, bool requiresGrad = false);
+```
+###### Parameters:
+  - int[] dims - array representing the dimensions the new tensor will have
+  - bool requiresGrad - whether the new tensor must be included in gradient calculations
+###### Purpose / Functionality:
+Creates a new zero-initialized C++ tensor instance and corresponding C# wrapper instance.
+<br>
+<br>
+
+##### Constructor - No Initialization
+###### Signature:
+```
+public Tensor();
+```
+###### Purpose / Functionality:
+Creates a new completely empty C++ tensor instance and corresponding C# wrapper instance. Used to allocate lightweight default values. __Should not be used in any operations or to store data.__
+<br>
+<br>
+
+##### Constructor - Scalar Initialization
+###### Signature:
+```
+public Tensor(float value, int[] dims, bool requiresGrad = false);
+```
+###### Parameters:
+  - float value - scalar value to initialize all elements in the tensor to
+  - int[] dims - array representing the dimensions the new tensor will have
+  - bool requiresGrad - whether the new tensor must be included in gradient calculations
+###### Purpose / Functionality:
+Creates a new C++ tensor instance with all elements initialized to the given value, along with a corresponding C# wrapper instance.
+<br>
+<br>
+
+##### Scalar - Static Function
+###### Signature:
+```
+public static Tensor Scalar(float value, int[] dims, bool requiresGrad = false);
+```
+###### Parameters:
+  - float value - scalar value to initialize all elements in the tensor to
+  - int[] dims - array representing the dimensions the new tensor will have
+  - bool requiresGrad - whether the new tensor must be included in gradient calculations
+###### Returns:
+New C# wrapper around a newly created C++ tensor instance with all elements initialized to the given scalar value.
+###### Purpose / Functionality:
+Functionally equivalent to the scalar constructor.
+<br>
+<br>
+
+##### InitWeights - Static Function
+###### Signature:
+```
+public static Tensor InitWeights(int inputCount, int neuronCount);
+```
+###### Parameters:
+  - int inputCount - number of inputs the weights will be applied to (excluding batches)
+  - int neuronCount - number of neurons represented by the weights
+###### Returns:
+New C# wrapper around a newly created C++ tensor instance representing the weights parameter tensor of a fully-connected neural network layer.
+###### Purpose / Functionality:
+Initializes a new weights parameter tensor for a fully-connected neural network layer using He-Initialization.
+<br>
+<br>
+
+##### InitBiases - Static Function
+###### Signature:
+```
+public static Tensor InitBiases(int neuronCount);
+```
+###### Parameters:
+  - int neuronCount - number of bias values to include
+###### Returns:
+New C# wrapper around a newly created C++ tensor instance representing the bias parameter tensor of a neural network layer.
+###### Purpose / Functionality:
+Initializes a new bias parameter tensor for a neural network layer. All bias values are initialized to 0.01.
+<br>
+<br>
+
+##### Dispose - Function
+###### Signature:
+```
+public void Dispose();
+```
+###### Purpose / Functionality:
+Releases the native C++ memory used by the C# wrapper instance. The native memory will continue to be kept alive as long as required by the native C++ functionality. __Should be used whenever a tensor instance is no longer being used by the C# code. Failure to use will likely lead to excessive memory usage and/or memory leaks.__
+<br>
+<br>
+
+##### Copy - Function
+###### Signature:
+```
+public Tensor Copy();
+```
+###### Returns:
+Deep-copy of the C# wrapper instance and underlying native C++ tensor instance with identical data.
+###### Purpose / Functionality:
+Can be used to create a new (deep-copy) native C++ tensor instance and corresponding C# wrapper instance with data identical to an existing instance.
+<br>
+<br>
+
+#### Data Access
+##
+
+##### Indexer - Spatial Indices
+###### Signature:
+```
+public float this[params int[] indices] { get; set; }
+```
+###### Parameters:
+  - params int[] indices - spatial indices to index at
+###### Returns:
+Value at the given spatial indices in the tensor.
+###### Purpose / Functionality:
+Can be used to get and/or set the value at the given spatial indices in a tensor.
+<br>
+<br>
+
+##### Indexer - Linear Index
+###### Signature:
+```
+public float this[int index] { get; set; }
+```
+###### Parameters:
+  - int index - linear index (row-major) to index at
+###### Returns:
+Value at the given linear index (row-major) in the tensor.
+###### Purpose / Functionality:
+Can be used to get and/or set the value at the given linear index (row-major) in a tensor.
+<br>
+<br>
+
+##### LinearIndex - Function
+###### Signature:
+```
+public int LinearIndex(params int[] indices);
+```
+###### Parameters:
+  - params int[] indices - spatial indices to convert into a linear index
+###### Returns:
+Linear index (row-major) corresponding to the given spatial indices in the tensor.
+###### Purpose / Functionality:
+Can be used to convert spatial indices into a linear index (row-major) in a tensor.
+<br>
+<br>
+
+##### GetFullIndices - Function
+###### Signatures:
+```
+public int[] GetFullIndices(int index);
+```
+```
+public void GetFullIndices(int index, Span<int> indices);
+```
+###### Parameters:
+  - int index - linear index (row-major) to convert to spatial indices
+  - Span<int> indices - span to write spatial indices into
+###### Returns:
+Spatial indices array corresponding to the given linear index in the tensor (if no span to write to is provided).
+###### Purpose / Functionality:
+Can be used to convert a linear index (row-major) to spatial indices in a tensor, either returned as a new array or written into a provided span.
+<br>
+<br>
+
+#### Autograd
+##
+
+##### ClearGraph - Function
+###### Signature:
+```
+public void ClearGraph();
+```
+###### Purpose / Functionality:
+Clears all autograd graph connections held by the tensor instance.
+<br>
+<br>
+
+##### Backward - Function
+###### Signature:
+```
+public void Backward();
+```
+###### Purpose / Functionality:
+Computes the gradients of all tensors in the current autograd graph, starting at the tensor on which Backward is called.
+
+#### Tensor Operations
+##
+
+##### '+' Operator
+###### Signatures:
+```
+public static Tensor operator +(Tensor a, Tensor b);
+```
+```
+public static Tensor operator +(Tensor a, float b);
+```
+```
+public static Tensor operator +(float a, Tensor b);
+```
+###### Parameters:
+  - Tensor/float a - first tensor/scalar to add
+  - Tensor/float b - second tensor/scalar to add
+###### Returns:
+Tensor containing the result of adding the two arguments.
+###### Purpose / Functionality:
+Either computes the element-wise sum of two tensors or adds a scalar value to all elements in a tensor.
+<br>
+<br>
+
+##### '-' Operator
+###### Signatures:
+```
+public static Tensor operator -(Tensor a, Tensor b);
+```
+```
+public static Tensor operator -(Tensor a, float b);
+```
+```
+public static Tensor operator -(float a, Tensor b);
+```
+###### Parameters:
+  - Tensor/float a - first tensor/scalar to subtract from
+  - Tensor/float b - second tensor/scalar to subtract
+###### Returns:
+Tensor containing the result of subtracting the second argument from the first argument.
+###### Purpose / Functionality:
+Either computes the element-wise difference of two tensors, subtracts a scalar value from every element in a tensor, or subtracts every element in a tensor from a scalar value.
+<br>
+<br>
+
+##### '*' Operator
+###### Signatures:
+```
+public static Tensor operator *(Tensor a, Tensor b);
+```
+```
+public static Tensor operator *(Tensor a, float b);
+```
+```
+public static Tensor operator *(float a, Tensor b);
+```
+###### Parameters:
+  - Tensor/float a - first tensor/scalar to multiply
+  - Tensor/float b - second tensor/scalar to multiply
+###### Returns:
+Tensor containg the result of multiplying the two arguments.
+###### Purpose / Functionality:
+Either computes the element-wise product of two tensors or multiplies all elements in a tensor by a scalar value.
+<br>
+<br>
+
+##### '/' Operator
+###### Signatures:
+```
+public static Tensor operator /(Tensor a, Tensor b);
+```
+```
+public static Tensor operator /(Tensor a, float b);
+```
+```
+public static Tensor operator /(float a, Tensor b);
+```
+###### Parameters:
+  - Tensor/float a - first argument to divide
+  - Tensor/float b - second argument to divide by
+###### Returns:
+Tensor containing the result of dividing the first argument by the second argument.
+###### Purpose / Functionality:
+Either computes the element-wise quotient of two tensors, divides every element in a tensor by a scalar value, or divides a scalar value by every element in a tensor.
+<br>
+<br>
+
+##### Pow - Static Function
+###### Signatures:
+```
+public static Tensor Pow(Tensor a, Tensor exp);
+```
+```
+public static Tensor Pow(Tensor a, float exp);
+```
+```
+public static Tensor Pow(float a, Tensor exp);
+```
+###### Parameters:
+  - Tensor/float a - base tensor/scalar to exponentiate
+  - Tensor/float exp - exponent tensor/scalar to raise to
+###### Returns:
+Tensor containing the result of raising the base 'a' to the given exponent 'exp'.
+###### Purpose / Functionality:
+Either computes the element-wise power of a base 'a' tensor raised to an exponent 'exp' tensor, raises every element in a base 'a' tensor to an exponent 'exp' scalar value, or raises a base 'a' scalar value to the power of every element in an exponent 'exp' tensor.
+<br>
+<br>
+
+##### Exp - Static Function
+###### Signature:
+```
+public static Tensor Exp(Tensor t);
+```
+###### Parameters:
+  - Tensor t - tensor to raise to the power of
+###### Returns:
+Tensor containing the result of raising 'e' to the power of the given tensor.
+###### Purpose / Functionality:
+Raises 'e' to the power of every element in a tensor.
+<br>
+<br>
+
+##### Log - Static Function
+###### Signatures:
+```
+public static Tensor Log(Tensor arg, Tensor logBase);
+```
+```
+public static Tensor Log(Tensor arg, float logBase);
+```
+```
+public static Tensor Log(float arg, Tensor logBase);
+```
+###### Parameters:
+  - Tensor/float arg - tensor/scalar to use as the argument of the logarithm
+  - Tensor/float logBase - tensor/scalar to use as the base of the logarithm
+###### Returns:
+Tensor containing the result of the logarithm with base 'logBase' of the argument 'arg'.
+###### Purpose / Functionality:
+Computes either the element-wise logarithm with base tensor 'logBase' and argument tensor 'arg', or the logarithm with base scalar 'logBase' and argument tensor 'arg', or the logarithm with base tensor 'logBase' and argument scalar 'arg'.
+<br>
+<br>
+
+##### Ln - Static Function
+###### Signature:
+```
+public static Tensor Ln(Tensor t);
+```
+###### Parameters:
+  - Tensor t - tensor to compute natural logarithm of
+###### Returns:
+Tensor containing the result of the natural logarithm of the given tensor.
+###### Purpose / Functionality:
+Computes the element-wise natural logarithm of a tensor.
+<br>
+<br>
+
+##### '^' (matmul) Operator
+###### Signature:
+```
+public static Tensor operator ^(Tensor a, Tensor b);
+```
+###### Parameters: 
+  - Tensor a - first argument to matrix multiply
+  - Tensor b - second argument to matrix multiply
+###### Returns:
+Tensor containing the result of the matrix multiplication of the first (left) and second (right) tensors.
+###### Purpose / Functionality:
+Computes the matrix multiplication product of two tensors. Uses the first argument as the left tensor and the second argument as the right tensor. __Does not have higher precedence than element-wise tensor operators.__
+<br>
+<br>
+
+##### Convolve - Static Function
+###### Signature:
+```
+public static Tensor Convolve(Tensor input, Tensor kernels);
+```
+###### Parameters:
+  - Tensor input - input tensor to convolve
+  - Tensor kernels - kernels tensor to convolve with
+###### Returns:
+Tensor containing the result of the convolution of the given input tensor with the given kernels tensor.
+###### Purpose / Functionality:
+Computes the convolution of an input tensor with a kernels tensor.
+
+#### Tensor Utilities
+##
+
+##### ArgMax - Static Function
+###### Signature:
+```
+public static int ArgMax(Tensor t);
+```
+###### Parameters:
+  - Tensor t - tensor to compute argument maximum of
+###### Returns:
+Linear index (row-major) of the highest value element in the given tensor.
+###### Purpose / Functionality:
+Finds the linear index (row-major) of the highest value in a tensor.
+<br>
+<br>
+
+##### Sum - Static Function
+###### Signature:
+```
+public static Tensor Sum(Tensor t);
+```
+###### Parameters:
+  - Tensor t - tensor to compute sum of
+###### Returns:
+Tensor containing a single element representing the sum of all elements in the given tensor.
+###### Purpose / Functionality:
+Computes the sum of all elements in a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### Mean - Static Function
+###### Signature:
+```
+public static Tensor Mean(Tensor t);
+```
+###### Parameters:
+  - Tensor t - tensor to compute mean of
+###### Returns:
+Tensor containing a single element representing the mean of all elements in the given tensor.
+###### Purpose / Functionality:
+Computes the mean of all elements in a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### Transpose - Static Function
+###### Signatures:
+```
+public static Tensor Transpose(Tensor t);
+```
+```
+public static Tensor Transpose(Tensor t, int[] axes);
+```
+###### Parameters:
+  - Tensor t - tensor to transpose
+  - int[] axes - specifies the permutation order to transpose with - defaults to reversing all axes
+###### Returns:
+Tensor representing the transpose of the given tensor using the given permutation order.
+###### Purpose / Functionality:
+Transposes a tensor based on a specific permutation order, or defaulting to reversing all axes, while retaining autograd graph connections.
+<br>
+<br>
+
+##### Broadcast - Static Function
+###### Signature:
+```
+public static Tensor Broadcast(Tensor t, int[] targetDims);
+```
+###### Parameters:
+  - Tensor t - tensor to broadcast
+  - int[] targetDims - dimensions to broadcast to - must end with the dimensions of the input tensor 't'
+###### Returns:
+Tensor representing the broadcast of the given tensor to the given target dimensions.
+###### Purpose / Functionality:
+Broadcasts a tensor to a new set of dimensions while retaining autograd graph connections.
+<br>
+<br>
+
+##### Reshape - Static Function
+###### Signature:
+```
+public static Tensor Reshape(Tensor t, int[] newDims);
+```
+###### Parameters:
+  - Tensor t - tensor to reshape
+  - int[] newDims - dimensions to reshape to
+###### Returns:
+Tensor representing the given tensor reshaped to the given new dimensions.
+###### Purpose / Functionality:
+Reshapes a tensor to a new set of dimensions, without modifying the linear ordering of the underlying data, while retaining autograd graph connections.
+<br>
+<br>
+
+##### Flatten - Static Function
+###### Signature:
+```
+public static Tensor Flatten(Tensor t, int startAxis = 0);
+```
+###### Parameters:
+  - Tensor t - tensor to flatten
+  - int startAxis - axis to flatten from
+###### Returns:
+Tensor representing the given tensor flattened from the given axis.
+###### Purpose / Functionality:
+Flattens a tensor starting at a specific axis, without modifying the linear ordering of the underlying data, while retaining autograd graph connections.
+<br>
+<br>
+
+##### WrapBatch - Static Function
+###### Signature:
+```
+public static Tensor WrapBatch(Tensor t);
+```
+###### Parameters:
+  - Tensor t - tensor to wrap
+###### Returns:
+Tensor representing the given tensor wrapped as a new batch.
+###### Purpose / Functionality:
+Wraps a tensor into a new batch by adding a leading dimension with a length of 1 to represent the batch dimension.
+<br>
+<br>
+
+##### MaskActions - Static Function
+###### Signatures:
+```
+public static Tensor MaskActions(Tensor qValues, int[] actions);
+```
+```
+public static Tensor MaskActions(Tensor qValues, List<Experience> batch);
+```
+###### Parameters:
+  - Tensor qValues - Q-Values to mask
+  - int[] actions - action indices to mask by
+  - List<[Experience](#experience---record)> batch - list of experiences corresponding to the given Q-Values - masks by the action indices of the corresponding experiences
+###### Returns:
+Tensor containing the given Q-Values masked based on the given action indices with all other Q-Values being replaced with 0's.
+###### Purpose / Functionality:
+Masks a set of Q-Values based on corresponding action indices or experiences while retaining autograd graph connections.
+<br>
+<br>
+
+##### Clip - Static Function
+###### Signature:
+```
+public static Tensor Clip(Tensor t, float min, float max);
+```
+###### Parameters:
+  - Tensor t - tensor to clip values of
+  - float min - minimum value to clip to
+  - float max - maximum value to clip to
+###### Returns:
+Tensor containing the elements of the given tensor clipped to the specified range.
+###### Purpose / Functionality:
+Clips all elements of a tensor to a specified range while retaining autograd graph connections.
+<br>
+<br>
+
+##### GetDenseDropoutMask - Static Function
+###### Signature:
+```
+public static Tensor GetDenseDropoutMask(Tensor t, float dropout);
+```
+###### Parameters:
+  - Tensor t - tensor to which the mask will be applied
+  - float dropout - dropout rate to use
+###### Returns:
+Tensor representing the standard dropout mask for the given tensor.
+###### Purpose / Functionality:
+Generates a standard dropout mask for a tensor using a specific dropout rate. __Does not apply the dropout mask to the given tensor.__
+<br>
+<br>
+
+##### GetSpatialDropoutMask - Static Function
+###### Signature:
+```
+public static Tensor GetSpatialDropoutMask(Tensor t, float dropout);
+```
+###### Parameters:
+  - Tensor t - tensor to which the mask will be applied
+  - float dropout - spatial dropout rate to use
+###### Returns:
+Tensor representing the spatial dropout mask for the given tensor.
+###### Purpose / Functionality:
+Generates a spatial dropout mask for a tensor using a specific spatial dropout rate. __Does not apply the dropout mask to the given tensor.__
+
+#### Activation Functions (wrap native C++ activation function implementations)
+##
+
+##### Linear - Static Function
+###### Signature:
+```
+public static Tensor Linear(Tensor t);
+```
+###### Parameter:
+  - Tensor t - tensor to apply the linear activation function to
+###### Returns:
+Tensor containing the result of applying the linear activation function to the given tensor.
+###### Purpose / Functionality:
+Applies the linear activation function to a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### Sigmoid - Static Function
+###### Signature:
+```
+public static Tensor Sigmoid(Tensor t);
+```
+###### Parameter:
+  - Tensor t - tensor to apply the sigmoid activation function to
+###### Returns:
+Tensor containing the result of applying the sigmoid activation function to the given tensor.
+###### Purpose / Functionality:
+Applies the sigmoid activation function to a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### Tanh - Static Function
+###### Signature:
+```
+public static Tensor Tanh(Tensor t);
+```
+###### Parameter:
+  - Tensor t - tensor to apply the hyperbolic tangent activation function to
+###### Returns:
+Tensor containing the result of applying the hyperbolic tangent activation function to the given tensor.
+###### Purpose / Functionality:
+Applies the hyperbolic tangent activation function to a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### ReLU - Static Function
+###### Signature:
+```
+public static Tensor ReLU(Tensor t);
+```
+###### Parameter:
+  - Tensor t - tensor to apply the Rectified Linear Unit activation function to
+###### Returns:
+Tensor containing the result of applying the Rectified Linear Unit activation function to the given tensor.
+###### Purpose / Functionality:
+Applies the Rectified Linear Unit activation function to a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### LeakyReLU - Static Function
+###### Signature:
+```
+public static Tensor LeakyReLU(Tensor t, float tau);
+```
+###### Parameter:
+  - Tensor t - tensor to apply the Leaky Rectified Linear Unit activation function to
+  - float tau - tau coefficient to use
+###### Returns:
+Tensor containing the result of applying the Leaky Rectified Linear Unit activation function to the given tensor.
+###### Purpose / Functionality:
+Applies the Leaky Rectified Linear Unit activation function to a tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### Softmax - Static Function
+###### Signature:
+```
+public static Tensor Softmax(Tensor t);
+```
+###### Parameter:
+  - Tensor t - tensor to apply the softmax activation function to
+###### Returns:
+Tensor containing the result of applying the softmax activation function to the given tensor.
+###### Purpose / Functionality:
+Applies the softmax activation function to a tensor while retaining autograd graph connections.
+
+#### Cost Functions (wrap native C++ cost function implementations)
+##
+
+##### MSE - Static Function
+###### Signature:
+```
+public static Tensor MSE(Tensor t, Tensor target);
+```
+###### Parameters:
+  - Tensor t - tensor to apply the Mean Squared Error cost function to
+  - Tensor target - tensor to use as target for Mean Squared Error cost
+###### Returns:
+Tensor containing the result applying the Mean Squared Error cost function to the given tensor based on the given target tensor.
+###### Purpose / Functionality:
+Applies the Mean Squared Error cost function to a tensor based on a specific target tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### Huber - Static Function
+###### Signature:
+```
+public static Tensor Huber(Tensor t, Tensor target, float delta);
+```
+###### Parameters:
+  - Tensor t - tensor to apply the pseudo-Huber cost function to
+  - Tensor target - tensor to use as target for pseudo-Huber cost
+  - float delta - delta value to use
+###### Returns:
+Tensor containing the result applying the pseudo-Huber cost function to the given tensor based on the given target tensor.
+###### Purpose / Functionality:
+Applies the pseudo-Huber cost function to a tensor based on a specific target tensor while retaining autograd graph connections.
+<br>
+<br>
+
+##### SoftmaxCrossEntropy - Static Function
+###### Signature:
+```
+public static Tensor SoftmaxCrossEntropy(Tensor t, Tensor target);
+```
+###### Parameters:
+  - Tensor t - tensor to apply the Softmax Cross-Entropy cost function to
+  - Tensor target - tensor to use as target for Softmax Cross-Entropy cost
+###### Returns:
+Tensor containing the result applying the Softmax Cross-Entropy cost function to the given tensor based on the given target tensor.
+###### Purpose / Functionality:
+Applies the Softmax Cross-Entropy cost function to a tensor based on a specific target tensor while retaining autograd graph connections.
+
+#### Utility Functions
+##
+
+##### DimensionsMatch - Static Function
+###### Signature:
+```
+public static bool DimensionsMatch(Span<int> a, Span<int> b);
+```
+###### Parameters:
+  - Span<int> a - span over first dimensions array to compare
+  - Span<int> b - span over second dimensions array to compare
+###### Returns:
+Whether the two given dimensions spans are exactly identical.
+###### Purpose / Functionality:
+Determines whether two dimensions spans are exactly identical.
+
+##
 ## Environments
 
 ## Buffers / Records
