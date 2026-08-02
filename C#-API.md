@@ -2683,7 +2683,7 @@ public override int PickAgentAction(Tensor qValues, Tensor? state = null);
 ##### Returns:
 Index of the valid action with the highest Q-Value.
 ##### Purpose / Functionality:
-Always the action index with the highest Q-Value due to the movement grid DQN environment action space never having invalid actions.
+Always returns the action index with the highest Q-Value due to the movement grid DQN environment action space never having invalid actions.
 <br>
 <br>
 
@@ -2924,6 +2924,18 @@ public override void PlayDemo();
 ```
 ##### Purpose / Functionality:
 Plays the DQN environment's dedicated demonstration.
+<br>
+<br>
+
+#### Play - Function
+##### Signature:
+```
+public void Play(Model agent);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to play with
+##### Purpose / Functionality:
+Plays a game of Tic-Tac-Toe between the user and the given agent.
 
 ##
 ### Snake - Class
@@ -2939,7 +2951,165 @@ using NNNCSharp.Components.DQNEnvironments;
 <br>
 
 #### Properties
+  - public int StateSize { get; } - total number of elements in the environment's state representation
+  - public Tensor StateFormat { get; } - tensor representing the format of the environment's state tensor - will have a leading dimension of 1 to represent the batch dimension - 2D image representing the game board with 8 channels for one-hot encoding snake pieces / apples and the direction each element will move
+  - public int ActionCount { get; } - number of discrete actions which can be taken in the environment - left, forward, right
+  - public string EnvironmentName { get; } - display name of the environment
+<br>
 
+#### Constructor
+##### Signature:
+```
+public Snake(int width = 20, int height = 20);
+```
+##### Parameters:
+  - int width - width of the game board
+  - int height - height of the game board
+##### Purpose / Functionality:
+Creates a new Snake DQN environment instance.
+<br>
+<br>
+
+#### GetState - Overridden Function
+##### Signature:
+```
+public override Tensor GetState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current state of the environment.
+##### Purpose / Functionality:
+Can be used to get the current state of the snake DQN environment.
+<br>
+<br>
+
+#### GetNormalizedState - Overridden Function
+##### Signature:
+```
+public override Tensor GetNormalizedState();
+```
+##### Returns:
+[Tensor](#tensors) containing the current normalized state of the environment.
+##### Purpose / Functionality:
+Can be used to get the current state of the snake DQN environment normalized for processing by neural network agents.
+<br>
+<br>
+
+#### Reset - Overridden Function
+##### Signature:
+```
+public override void Reset();
+```
+##### Purpose / Functionality:
+Resets the snake DQN environment and initializes the snake and first apple.
+<br>
+<br>
+
+#### Step - Overridden Function
+##### Signature:
+```
+public override (float reward, Tensor nextState, bool done) Step(int action, int steps);
+```
+##### Parameters:
+  - int action - index of the action to take
+  - int steps - number of steps which have been taken in the current episode
+##### Returns:
+Reward incrued by the given action, [Tensor](#tensors) containing the normalized state after the action was taken, and whether the current DQn training episode has ended.
+##### Purpose / Functionality:
+Moves the snake based on the given action and handles necessary game logic.
+<br>
+<br>
+
+#### ValidAction - Overridden Function
+##### Signature:
+```
+public override bool ValidAction(int action, Tensor? state = null);
+```
+##### Parameters:
+  - int action - index of the action to check validity of
+  - [Tensor](#tensors)? state - optional state in which to verify action validity - defaults to environment's current state
+##### Returns:
+Whether the given action is valid in the given state.
+##### Purpose / Functionality:
+Always returns true due to the snake DQN environment action space never having invalid actions.
+<br>
+<br>
+
+#### PickAgentAction - Overridden Function
+##### Signature:
+```
+public override int PickAgentAction(Tensor qValues, Tensor? state = null);
+```
+##### Parameters:
+  - [Tensor](#tensors) qValues - Q-Values predicted by the agent
+  - [Tensor](#tensors)? state - optional state for which to select agent action - defaults to environment's current state
+##### Returns:
+Index of the valid action with the highest Q-Value.
+##### Purpose / Functionality:
+Always returns the action index with the highest Q-Value due to the snake DQN environment action space never having invalid actions.
+<br>
+<br>
+
+#### PickRandomAction - Overridden Function
+##### Signature:
+```
+public override int PickRandomAction();
+```
+##### Returns:
+Index of a random valid action for the environment's current state.
+##### Purpose / Functionality:
+Returns a fully random action due to the snake DQN environment action space never having invalid actions.
+<br>
+<br>
+
+#### TestTrainingProgress - Overridden Function
+##### Signature:
+```
+public override float TestTrainingProgress(Model agent, int testEpisodes);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to test performance of
+  - int testEpisodes - number of test episodes to run
+##### Returns:
+Average performance of the agent across all test episodes.
+##### Purpose / Functionality:
+Measures the average snake length reached by the agent across the given number of test episodes.
+<br>
+<br>
+
+#### Render - Overridden Function
+##### Signature:
+```
+public override void Render(Episode episode, int step);
+```
+##### Parameters:
+  - [Episode](#episode---record) episode - episode from which to render state
+  - int step - index of the step to render from the given episode
+##### Purpose / Functionality:
+Can be used to render steps in a past episode generated by the DQN environment.
+<br>
+<br>
+
+#### PlayDemo - Overridden Function
+##### Signature:
+```
+public override void PlayDemo();
+```
+##### Purpose / Functionality:
+Plays the DQN environment's dedicated demonstration.
+<br>
+<br>
+
+#### Play - Function
+##### Signature:
+```
+public void Play(Model agent);
+```
+##### Parameters:
+  - [Model](#models) agent - agent to have play
+##### Purpose / Functionality:
+Plays a game of Snake using the given agent.
+
+##
 ## Buffers / Records
 
 ## Save System
