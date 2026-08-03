@@ -61,7 +61,7 @@
 
 - ## [C# / C++ Barrier](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier)
   - ### [Interop](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier#interop)
-  - ### [Preventing Memory Leaks / Memory Management](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier#preventing-memory-leaks--memory-management)
+  - ### [Memory Management / Preventing Leaks](https://github.com/marcov-k/NNN/wiki/C%23-Cpp-Barrier#memory-management--preventing-leaks)
 
 - ## [C++ Implementation](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation)
   - ### [Tensors](https://github.com/marcov-k/NNN/wiki/Cpp-Implementation#tensors)
