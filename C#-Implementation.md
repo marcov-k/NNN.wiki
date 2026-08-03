@@ -1,4 +1,4 @@
-Complete documentation of the managed C# code.
+Documentation of the functionality of each section of the managed C# code. Refer to the source code for the exact implementations of the systems described here.
 ##
 
 ## Activations
