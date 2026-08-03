@@ -3111,5 +3111,719 @@ Plays a game of Snake using the given agent.
 
 ##
 ## Buffers / Records
+Data structures for storing and managing training data.
 
+##
+### BatchBuffer - Class
+#### Overview
+Data structure for storing and batching standard supervised training input-target pairs. Automatically handles releasing of native C++ memory used by the tensors in the dataset.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Buffers;
+```
+<br>
+
+#### Constructor
+##### Signature:
+```
+public ReplayBuffer(Tensor[] data, Tensor[] targets);
+```
+##### Parameters:
+  - [Tensor](#tensors)[] data - array of all input tensors in the training dataset
+  - [Tensor](#tensors)[] targets - array of all target tensors in the training dataset - must be in the same order as the data array
+##### Purpose / Functionality:
+Creates a new BatchBuffer instance containing the given dataset of input and target tensors.
+<br>
+<br>
+
+#### GetBatch - Function
+##### Signature:
+```
+public (Tensor batchInputs, Tensor batchTargets) GetBatch(int batchSize);
+```
+##### Parameters:
+  - int batchSize - number of input-target pairs to include in the batch - must be > 0 and <= total number of input-target pairs
+##### Returns:
+[Tensors](#tensors) containing the batched inputs and corresponding batched targets.
+##### Purpose / Functionality:
+Batches inputs and targets from the dataset by randomly sampling input-target pairs without any repeats.
+<br>
+<br>
+
+#### GetBatches - Function
+##### Signature:
+```
+public (Tensor[] batchInputs, Tensor[] batchTargets) GetBatches(int batchSize);
+```
+##### Parameters:
+  - int batchSize - number of input-target pairs to include in each batch
+##### Returns:
+[Tensor](#tensors) arrays containing batched tensors of inputs and the corresponding targets.
+##### Purpose / Functionality:
+Randomly samples all of the input-target pairs in the dataset into training batches of the given size. Will likely include a tail batch with a smaller size if dataset size is not perfectly divisible by the given batch size.
+
+##
+### FIFOBuffer<T> - Class
+#### Overview
+Data structure implementing standard First-In First-Out functionality. Automatically disposes stored elements when applicable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Buffers;
+```
+<br>
+
+#### Properties
+  - public int MaxSize { get; init; } - maximum number of elements the buffer can hold
+  - public int Count { get; } - number of elements currently stored in the buffer
+<br>
+
+#### Constructor
+##### Signature:
+```
+public FIFOBuffer(int maxSize);
+```
+##### Parameters:
+  - int maxSize - maximum number of elements the buffer will be able to hold
+##### Purpose / Functionality:
+Creates a new FIFOBuffer instance with the given maximum size.
+<br>
+<br>
+
+#### Add - Function
+##### Signature:
+```
+public void Add(T item);
+```
+##### Parameters:
+  - T item - new item to add to the buffer
+##### Purpose / Functionality:
+Adds the given item to the buffer using standard First-In First-Out rules.
+<br>
+<br>
+
+#### Indexer
+##### Signature:
+```
+public T this[int index] { get; }
+```
+##### Parameters:
+  - int index - index to index at
+##### Returns:
+Element at the given index in the buffer.
+##### Purpose / Functionality:
+Can be used to access the element at a specific index in the buffer, with index 0 always corresponding to the oldest element.
+
+##
+### ReplayBuffer - Class
+#### Overview
+Data structure implementing Deep Q-Learning (DQN) replay buffer functionality with Prioritized Experience Replay (PER) sampling using an underlying sum tree. Automatically releases native C++ memory used by experience instances when applicable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Buffers;
+```
+<br>
+
+#### Properties
+  - public int Count { get; } - number of experiences currently stored in the buffer
+<br>
+
+#### Constructor
+##### Signature:
+```
+public ReplayBuffer(int capacity, double alpha = 0.6);
+```
+##### Parameters:
+  - int capacity - maximum number of experiences the buffer will be able to hold
+  - double alpha - alpha value to use during PER sampling
+##### Purpose / Functionality:
+Creates a new ReplayBuffer instance with the given capacity.
+<br>
+<br>
+
+#### Add - Function
+##### Signature:
+```
+public void Add(Experience experience);
+```
+##### Parameters:
+  - [Experience](#experience---record) experience - experience to add to the buffer
+##### Purpose / Functionality:
+Adds a new experience to the buffer using standard First-In First-Out rules and updates the underlying PER sampling sum tree.
+<br>
+<br>
+
+#### GetBatch - Function
+##### Signature:
+```
+public (List<Experience> batch, int[] indices, double[] weights) GetBatch(int batchSize);
+```
+##### Parameters:
+  - int batchSize - number of experiences to include in the batch
+##### Returns:
+[Experience](#experience---record) array containing the sampled experiences, array of corresponding indices of the sampled experiences in the buffer, and array of the corresponding PER sampling weights.
+##### Purpose / Functionality:
+Samples a batch with the given number of experiences using Prioritized Experience Replay (PER) sampling.
+<br>
+<br>
+
+#### UpdatePriorities - Function
+##### Signature:
+```
+public void UpdatePriorities(int[] indices, double[] priorities);
+```
+##### Parameters:
+  - int[] indices - indices of the experiences to update priorities of
+  - double[] priorities - new priorities to set for the experiences at the given indices
+##### Purpose / Functionality:
+Used to update Prioritized Experience Replay (PER) sampling priorities of experiences following a training step.
+
+##
+### SumTree<T> - Class
+#### Overview
+Data structure implementing standard sum tree functionality for Deep Q-Learning (DQN) Prioritized Experience Replay (PER) sampling. Automatically disposes stored elements when applicable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Buffers;
+```
+<br>
+
+#### Properties
+  - public int Count { get; private set; } - number of elements currently stored in the sum tree
+  - public double TotalPriority { get; } - total priority of all elements currently stored in the sum tree
+<br>
+
+#### Constructor
+##### Signature:
+```
+public SumTree(int capacity);
+```
+##### Parameters:
+  - int capacity - maximum number of elements the sum tree will be able to hold
+##### Purpose / Functionality:
+Creates a new SumTree instance with the given capacity.
+<br>
+<br>
+
+#### Add - Function
+##### Signature:
+```
+public void Add(T item, double priority);
+```
+##### Parameters:
+  - T item - item to add to the sum tree
+  - double priority - priority to assign to the given item
+##### Purpose / Functionality:
+Adds a new item to the sum tree using standard First-In First-Out rules and assigns it the given priority.
+<br>
+<br>
+
+#### Update - Function
+##### Signature:
+```
+public void Update(int treeIndex, double priority);
+```
+##### Parameters:
+  - int treeIndex - index of the item to update the priority of
+  - double priority - value to update the priority to
+##### Purpose / Functionality:
+Assigns a new priority to an item in the sum tree and updates the other nodes in the tree correspondingly.
+<br>
+<br>
+
+#### Get - Function
+##### Signature:
+```
+public (int treeIndex, double priority, T item) Get(double value);
+```
+##### Parameters:
+  - double value - value to use for PER sampling
+##### Returns:
+Index, priority, and item sampled using PER sampling.
+##### Purpose / Functionality:
+Samples an item from the sum tree using Prioritized Experience Replay (PER) sampling with the given sampling value.
+
+##
+### Episode - Record
+#### Overview
+Data structure storing a single Deep Q-Learning (DQN) training episode. Implements IDisposable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Episodes;
+```
+<br>
+
+#### Properties
+  - public List<Experience> Experiences { get; init; }
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Episode(List<Experience> experiences);
+```
+##### Parameters:
+  - List<[Experience](#experience---record)> experiences - experiences encompassed by the episode
+##### Purpose / Functionality:
+Creates a new Episode instance wrapping the given set of experiences.
+<br>
+<br>
+
+#### Dispose - Function
+##### Signature:
+```
+public void Dispose();
+```
+##### Purpose / Functionality:
+Releases all native C++ memory used by the Episode instance and the experiences contained in it.
+
+##
+### Experience - Record
+#### Overview
+Data structure representing a single Deep Q-Learning (DQN) training experience. Implements IDisposable.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Episodes;
+```
+<br>
+
+#### Properties
+  - public [Tensor](#tensors) State { get; init; } - environment state at the beginning of the experience
+  - public int Action { get; init; } - action which the agent took
+  - public float Reward { get; init; } - reward accrued by the agent
+  - public [Tensor](#tensors) NextState { get; init; } - environment state following the action being taken
+  - public bool Done { get; init; } - whether the experience terminated the training episode
+  - public float Priority { get; set; } - PER sampling priority of the experience
+<br>
+
+#### Constructor
+##### Signature:
+```
+public Experience(Tensor state, int action, float reward, Tensor nextState, bool done, float priority = 1.0f);
+```
+##### Parameters:
+  - [Tensor](#tensors) state - environment state at the beginning of the experience
+  - int action - action which the agent took
+  - float reward - reward accrued by the agent
+  - [Tensor](#tensors) nextState - environment state following the action being taken
+  - bool done - whether the experience terminated the training episode
+  - float priority - PER sampling priority of the experience
+##### Purpose / Functionality:
+Creates a new Experience instance with the given data.
+<br>
+<br>
+
+#### Dispose - Function
+##### Signature:
+```
+public void Dispose();
+```
+##### Purpose / Functionality:
+Releases all native C++ memory used by the instance and the contained state tensors.
+
+##
 ## Save System
+Classes providing functionality for reading and writing .nnn file. Refer to the [File Format Documentation](https://github.com/marcov-k/NNN/wiki/File-Format) for the specifications of the .nnn file format used by Neural Network Notions.
+
+##
+### Saver - Static Class
+#### Overview
+Provides functionality for saving and loading neural network models to and from .nnn files.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Utilities.SaveSystem;
+```
+<br>
+
+#### Properties
+  - public static string DirectoryPath { get; set; } - full directory path to save and load from
+  - public const int MagicNumber - identifiying number used by .nnn files
+<br>
+
+#### SaveModel - Static Function
+##### Signature:
+```
+public static void SaveModel(Model model, string fileName, string desc = "");
+```
+##### Parameters:
+  - [Model](#models) model - neural network model to save (without file extension)
+  - string fileName - file name to save model to
+  - string desc - optional description to include in the file
+##### Purpose / Functionality:
+Saves a neural network model to a file using the .nnn file format.
+<br>
+<br>
+
+#### LoadModel - Static Function
+##### Signature:
+```
+public static Model LoadModel(string fileName);
+```
+##### Parameters:
+  - string fileName - name of the file to load neural network model from (without file extension)
+##### Returns:
+[Model](#models) contained in the given .nnn file.
+##### Purpose / Functionality:
+Loads a neural network model from a .nnn file.
+<br>
+<br>
+
+#### FileExists - Static Function
+##### Signature:
+```
+public static bool FileExists(string fileName);
+```
+##### Parameters:
+  - string fileName - name of the file to find (without file extension)
+##### Returns:
+Whether a .nnn file with the given name was found.
+##### Purpose / Functionality:
+Searches for a .nnn file with a given name and returns whether it was found. __Only searches the directory specified by the DirectoryPath property.__
+<br>
+<br>
+
+#### GetFullPath - Static Function
+##### Signature:
+```
+public static string GetFullPath(string fileName);
+```
+##### Parameters:
+  - string fileName - name of the file to get the full path of (without file extension)
+##### Returns:
+Full path of the .nnn file with the given name.
+##### Purpose / Functionality:
+Generates the full path of a .nnn file with a given name. __Assumes the file is in the directory specified by the DirectoryPath property.__
+
+##
+### FileUtils - Static Class
+#### Overview
+Provides functionality for reading and writing data to and from .nnn files.
+<br>
+<br>
+
+#### Using Directive
+```
+using NNNCSharp.Components.Utilities.SaveSystem;
+```
+<br>
+
+#### Data Writing
+##
+
+##### WriteBool - Static Function
+###### Signature:
+```
+public static void WriteBool(FileStream stream, bool data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - bool data - boolean to write
+###### Purpose / Functionality:
+Writes the given boolean to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteFloat - Static Function
+###### Signature:
+```
+public static void WriteFloat(FileStream stream, float data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - float data - float to write
+###### Purpose / Functionality:
+Writes the given float to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteFloatArray - Static Function
+###### Signature:
+```
+public static void WriteFloatArray(FileStream stream, float[] data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - float[] data - float array to write
+###### Purpose / Functionality:
+Writes the given array of floats to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteInt32 - Static Function
+###### Signature:
+```
+public static void WriteInt32(FileStream stream, int data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - int data - 32-bit integer to write
+###### Purpose / Functionality:
+Writes the given 32-bit (signed) integer to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteInt32Array - Static Function
+###### Signature:
+```
+public static void WriteInt32Array(FileStream stream, int[] data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - int[] data - 32-bit integer array to write
+###### Purpose / Functionality:
+Writes the given 32-bit (signed) integer array to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteLayer - Static Function
+###### Signature:
+```
+public static void WriteLayer(FileStream stream, Layer layer);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - [Layer](#layers) layer - neural network layer to write
+###### Purpose / Functionality:
+Writes the given neural network layer to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteModel(FileStream stream, Model model);
+###### Signature:
+```
+public static void WriteModel(FileStream stream, Model model);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - [Model](#models) model - neural network model to write
+###### Purpose / Functionality:
+Writes the given neural network model to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteString - Static Function
+###### Signature:
+```
+public static void WriteString(FileStream stream, string data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - string data - string to write
+###### Purpose / Functionality:
+Writes the given string to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteTensor - Static Function
+###### Signature:
+```
+public static void WriteTensor(FileStream stream, Tensor data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - [Tensor](#tensors) data - tensor to write
+###### Purpose / Functionality:
+Writes the given tensor to the given file stream using .nnn encoding.
+<br>
+<br>
+
+##### WriteUInt64 - Static Function
+###### Signature:
+```
+public static void WriteUInt64(FileStream stream, ulong data);
+```
+###### Parameters:
+  - FileStream stream - file stream to write to
+  - ulong data - 64-bit (unsigned) integer to write
+###### Purpose / Functionality:
+Writes the given 64-bit (unsigned) integer to the given file stream using .nnn encoding.
+
+#### Data Reading
+##
+
+##### ReadBool - Static Function
+###### Signature:
+```
+public static bool ReadBool(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Boolean read from the file stream.
+###### Purpose / Functionality:
+Reads the boolean stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadFloat - Static Function
+###### Signature:
+```
+public static float ReadFloat(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Float read from the file stream.
+###### Purpose / Functionality:
+Reads the float stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadFloatArray - Static Function
+###### Signature:
+```
+public static float[] ReadFloatArray(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Float array read from the file stream.
+###### Purpose / Functionality:
+Reads the array of floats stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadInt32 - Static Function
+###### Signature:
+```
+public static int ReadInt32(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+32-bit (signed) integer read from the file stream.
+###### Purpose / Functionality:
+Reads the 32-bit (signed) integer stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadInt32Array - Static Function
+###### Signature:
+```
+public static int[] ReadInt32Array(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+32-bit (signed) integer array read from the file stream.
+###### Purpose / Functionality:
+Reads the array of 32-bit (signed) integers stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadLayer - Static Function
+###### Signature:
+```
+public static Layer ReadLayer(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Neural network [Layer](#layers) read from the file stream.
+###### Purpose / Functionality:
+Reads the neural network layer stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadModel - Static Function
+###### Signature:
+```
+public static Model ReadModel(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Neural network [Model](#models) read from the file stream.
+###### Purpose / Functionality:
+Reads the neural network model stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadString - Static Function
+###### Signature:
+```
+public static string ReadString(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+String read from the file stream.
+###### Purpose / Functionality:
+Reads the string stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadTensor - Static Function
+###### Signature:
+```
+public static Tensor ReadTensor(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+[Tensor](#tensors) read from the file stream.
+###### Purpose / Functionality:
+Reads the tensor stored at the given file stream's current position using .nnn encoding.
+<br>
+<br>
+
+##### ReadUInt64 - Static Function
+###### Signature:
+```
+public static ulong ReadUInt64(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+64-bit (unsigned) integer read from the file stream.
+###### Purpose / Functionality:
+Reads the 64-bit (unsigned) integer stored at the given file stream's current position using .nnn encoding.
+
+#### File Viewing
+##
+
+##### PrintLayer - Static Function
+###### Signature:
+```
+public static string PrintLayer(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Human-readable summary of the neural network layer stored in the file stream.
+###### Purpose / Functionality:
+Parses the neural network layer stored at the given file stream's current position into a human-readable string using .nnn encoding.
+<br>
+<br>
+
+##### PrintTensor - Static Function
+###### Signature:
+```
+public static string PrintTensor(FileStream stream);
+```
+###### Parameters:
+  - FileStream stream - file stream to read from
+###### Returns:
+Human-readable summary of the tensor stored in the file stream.
+###### Purpose / Functionality:
+Parses the tensor stored at the given file stream's current position into a human-readable string using .nnn encoding.
