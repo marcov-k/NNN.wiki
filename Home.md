@@ -33,12 +33,12 @@
   - ### [Design Philosophy](https://github.com/marcov-k/NNN/wiki/Core-Design-Principles#design-philosophy)
 
 - ## [Mathematical Definitions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions)
-  - ### [Element-wise tensor operations](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#element-wise-tensor-operations)
-  - ### [Complex tensor operations](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#complex-tensor-operations)
-  - ### [Activation functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#activation-functions)
-  - ### [Cost functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#cost-functions)
-  - ### [Optimizer functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#optimizer-functions)
-  - ### [Miscellaneous functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#miscellaneous-functions)
+  - ### [Element-Wise Tensor Operations](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#element-wise-tensor-operations)
+  - ### [Complex Tensor Operations](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#complex-tensor-operations)
+  - ### [Activation Functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#activation-functions)
+  - ### [Cost Functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#cost-functions)
+  - ### [Optimizer Functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#optimizer-functions)
+  - ### [Miscellaneous Functions](https://github.com/marcov-k/NNN/wiki/Mathematical-Definitions#miscellaneous-functions)
 
 - ## [Repository Organization](https://github.com/marcov-k/NNN/wiki/Repository-Organization)
 
