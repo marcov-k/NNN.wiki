@@ -1,7 +1,9 @@
-Definitions of mathematical functions used in Neural Network Notions.
+Definitions of mathematical functions used in Neural Network Notions. Partial derivative notation is used to represent gradient functions unless overly complex.
 ##
 
 ## Element-Wise Tensor Operations
+All variables are either values at identical spatial positions in the involved tensors or scalar values applied to all values in tensor arguments.
+
 ### Addition
 #### Forward Function:
 $r = a + b$
