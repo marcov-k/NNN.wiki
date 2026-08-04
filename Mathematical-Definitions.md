@@ -58,12 +58,17 @@ $r = \ln(t)$
 #### Gradient Function:
 $\frac{\partial r}{\partial t} = \frac{1}{t}$
 
+##
 ## Complex Tensor Operations
 
+##
 ## Activation Functions
 
+##
 ## Cost Functions
 
+##
 ## Optimizer Functions
 
+##
 ## Miscellaneous Functions
