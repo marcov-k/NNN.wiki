@@ -997,13 +997,14 @@ using NNNCSharp.Components.Models.Layers;
 #### Constructor - Full Initialization
 ##### Signature:
 ```
-public Conv(int filterCount, int[] kernelDims, Activation activation, float dropout = 0.0f)
+public Conv(int filterCount, int[] kernelDims, Activation activation, Padding padding, float dropout = 0.0f)
     : base(activation, dropout);
 ```
 ##### Parameters:
   - int filterCount - number of filters the layer will contain
   - int[] kernelDims - kernel dimensions to be used by the layer
   - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - [Padding](#padding---enum) padding - type of input padding to be used by the layer
   - float dropout - spatial parameter dropout rate to be used by the layer
 ##### Purpose / Functionality:
 Serves as the default constructor for Conv layers. Creates a new Conv layer instance with the given parameters. __Does not automatically initialize parameter tensors.__
@@ -1013,7 +1014,8 @@ Serves as the default constructor for Conv layers. Creates a new Conv layer inst
 #### Constructor - Complete Data
 ##### Signature:
 ```
-public Conv(int filterCount, int[] kernelDims, Tensor kernels, Tensor biases, Activation activation, float dropout)
+public Conv(int filterCount, int[] kernelDims, Tensor kernels, Tensor biases, Activation activation, Padding padding,
+    int[] paddingDims, float dropout)
     : base(activation, dropout);
 ```
 ##### Parameters:
@@ -1022,6 +1024,8 @@ public Conv(int filterCount, int[] kernelDims, Tensor kernels, Tensor biases, Ac
   - [Tensor](#tensors) kernels - kernels parameter tensor to be used by the layer
   - [Tensor](#biases) biases - bias parameter tensor to be used by the layer
   - [Activation](#activation-functions) activation - activation function to be used by the layer
+  - [Padding](#padding---enum) padding - type of input padding to be used by the layer
+  - int[] paddingDims - dimensions of input padding applied by the layer
   - float dropout - spatial parameter dropout rate to be used by the layer
 ##### Purpose / Functionality:
 Creates a new Conv layer instance with the given complete parameters. __All parameter tensors must be correctly initialized prior to the constructor being used.__ Used to create deep-copies of Conv layers.
