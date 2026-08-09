@@ -30,6 +30,8 @@ Complete documentation of the .nnn file format used by Neural Network Notions.
 - ### Conv:
   - Filter Count -> int32 (4 bytes) -> number of filters in the layer
   - Kernels -> tensor ([see formatting](#tensor-format)) -> kernels parameter of the layer ([f, h, w..., c] ordering)
+  - PaddingType -> int32 (4 bytes) -> type of padding used by the layer
+  - PaddingDims -> int32 array ([see formatting](#int32-array-format)) -> padding dimensions applied by the layer
 
 ## Activation Function Data Format
 Found immediately after Activation ID - for activation functions with parameters
