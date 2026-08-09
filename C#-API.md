@@ -56,6 +56,16 @@ public void Train(BatchBuffer batchBuffer, int batchSize, int epochs, bool batch
   - int testLength - number of times to run the fitness test function for each performance evaluation
 ##### Purpose / Functionality:
 Trains the model contained in the instance for a given number of epochs. If provided with a fitness function (testFunc), will cache the best-performing model at each performance evaluation and will store the overall best-performing version in the instance's Model property after the final training epoch. __The trained model should always be read from the instance's Model property after calling Train().__
+<br>
+<br>
+
+#### StopTraining - Function
+##### Signature:
+```
+public void StopTraining();
+```
+##### Purpose / Functionality:
+Terminates the current training session early. If a fitness function was provided, stores the best-performing cached model in the instance's Model property.
 
 ##
 ### DQNTrainer - Class
@@ -119,6 +129,16 @@ public void Train(ref FIFOBuffer<Episode>? episodeBuffer, int episodes = 1000, i
   - int testEpisodes - number of episodes to run during each performance evaluation
 ##### Purpose / Functionality:
 Trains the agent contained in the instance for a given number of episodes. Will use the environment's fitness function to cache the best-performing agent at each performance evaluation and will store the overall best-performing version in the instance's Model property after the final training episode. __The trained agent should always be read from the instance's Model property after calling Train().__
+<br>
+<br>
+
+#### StopTraining - Function
+##### Signature:
+```
+public void StopTraining();
+```
+##### Purpose / Functionality:
+Terminates the current training session early. Stores the best-performing cached agent in the instance's Agent property.
 
 ##
 ## Optimizers
