@@ -1123,6 +1123,28 @@ public string PrintLayer(FileStream stream);
 String containing a human-readable summary of the layer data contained in the file stream starting at the stream's current position.
 ##### Purpose / Functionality:
 Parses the layer data contained in the file stream starting at the stream's current position. Provides a human-readable summary of the data found.
+<br>
+<br>
+
+#### Padding - Enum
+##### Overview
+Enumeration of available padding types for Conv layers. Contained inside the [Conv](#conv---class) class.
+<br>
+<br>
+
+##### Using Directive
+```
+using NNNCSharp.Components.Models.Layers;
+```
+or
+```
+using static NNNCSharp.Components.Models.Layers.Conv;
+```
+<br>
+
+##### Enumerators
+  - Valid - standard 'valid' padding type - equivalent to no padding
+  - Same - padding type which ensures the output of a convolution has the same dimensions as the input
 
 ##
 ## Activation Functions
