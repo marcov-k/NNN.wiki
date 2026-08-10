@@ -2572,6 +2572,7 @@ using NNNCSharp.Components.DQNEnvironments;
 <br>
 
 #### Properties
+  - public bool Won { get; set; } - whether the most recent step resulted in a win
   - public bool AgentTurn { get; set; } - whether it is the training agent's turn to act
   - public int OpponentCount { get; set; } - number of opponent agents currently stored
   - public int OpponentIndex { get; set; } - index of the currently selected opponent agent - values >= OpponentCount indicate a randomly-acting opponent
@@ -2813,6 +2814,7 @@ using NNNCSharp.Components.DQNEnvironments;
   - public [Tensor](#tensors) StateFormat { get; } - tensor representing the format of the environment's state tensor - will have a leading dimension of 1 to represent the batch dimension - 9 board positions ordered linearly (row-major), whether X or O is to move
   - public int ActionCount { get; } - number of discrete actions which can be taken in the environment - 1 for each board position
   - public string EnvironmentName { get; } - display name of the environment
+  - public bool Won { get; set; } - whether the most recent step resulted in a win
   - public bool AgentTurn { get; set; } - whether it is the training agent's turn to act
   - public int OpponentCount { get; set; } - number of opponent agents currently stored
   - public int OpponentIndex { get; set; } - index of the currently selected opponent agent - values >= OpponentCount indicate a randomly-acting opponent
