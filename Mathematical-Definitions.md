@@ -159,8 +159,8 @@ $\theta_n = \theta_{n-1} - \nabla \theta * \eta$
 ### Adam (Adaptive Moment Estimation)
 $m$ and $v$ denote the first and second moment estimates respectively for a given parameter, and $step$ denotes the number of times the parameter has been updated.
 #### Moment Estimate Updates:
-$m_n = \beta_1 * m_{n-1} + (1 - \beta_1) * \nabla p$\
-$v_n = \beta_2 * v_{n-1} + (1 - \beta_2) * \nabla p^2$
+$m_n = \beta_1 * m_{n-1} + (1 - \beta_1) * \nabla \theta$\
+$v_n = \beta_2 * v_{n-1} + (1 - \beta_2) * \nabla \theta^2$
 #### Bias Correction:
 $\hat{m} = \frac{m}{1 - \beta_1^{step}}$
 $\hat{v} = \frac{v}{1 - \beta_2^{step}}$
