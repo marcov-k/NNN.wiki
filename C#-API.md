@@ -42,7 +42,7 @@ Initializes a new Trainer instance to train the given neural network model.
 ```
 public void Train(BatchBuffer batchBuffer, int batchSize, int epochs, bool batchAllInputs = true,
     Func<Model, int, bool>? testFunc = null, bool decayLR = true, float minLRFraction = 0.1f,
-    int testEvery = 100, int testLength = 1000);
+    int testEvery = 100, int testLength = 1000, string? saveTo = null);
 ```
 ##### Parameters:
   - [BatchBuffer](#buffers--records) batchBuffer - BatchBuffer instance to sample training batches from
@@ -54,6 +54,7 @@ public void Train(BatchBuffer batchBuffer, int batchSize, int epochs, bool batch
   - float minLRFraction - minimum fraction of its initial value to which the learning rate is allowed to decay - will be reached on the final epoch
   - int testEvery - number of epochs to run between performance evaluations
   - int testLength - number of times to run the fitness test function for each performance evaluation
+  - string? saveTo - optional file name to which intermediate models will be saved to during training
 ##### Purpose / Functionality:
 Trains the model contained in the instance for a given number of epochs. If provided with a fitness function (testFunc), will cache the best-performing model at each performance evaluation and will store the overall best-performing version in the instance's Model property after the final training epoch. __The trained model should always be read from the instance's Model property after calling Train().__
 <br>
@@ -120,13 +121,14 @@ Initializes a new DQNTrainer instance to train the given neural network.
 ##### Signature:
 ```
 public void Train(ref FIFOBuffer<Episode>? episodeBuffer, int episodes = 1000, int testEvery = 100,
-    int testEpisodes = 5000);
+    int testEpisodes = 5000, string? saveTo = null);
 ```
 ##### Parameters:
   - ref [FIFOBuffer<Episode>](#buffers--records)? episodeBuffer - optional buffer to store recent training episodes in - can be used to view previous episodes after training is completed
   - int episodes - number of episodes to train for
   - int testEvery - number of episodes between performance evaluations
   - int testEpisodes - number of episodes to run during each performance evaluation
+  - string? saveTo - optional file name to which intermediate agents will be saved to during training
 ##### Purpose / Functionality:
 Trains the agent contained in the instance for a given number of episodes. Will use the environment's fitness function to cache the best-performing agent at each performance evaluation and will store the overall best-performing version in the instance's Model property after the final training episode. __The trained agent should always be read from the instance's Model property after calling Train().__
 <br>
