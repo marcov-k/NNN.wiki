@@ -87,6 +87,47 @@ yourModel = yourTrainer.Model; // get the best-performing model from the trainer
 - When using Model.Forward() or Model.Predict() with a single input instead of a batch, use Tensor.WrapBatch() on the input first to convert it into a batch of 1 input.
 - Whenever creating a new Tensor instance through any constructor, function or operator, ensure the instance is disposed via Tensor.Dispose() once it is no longer being used - otherwise it may become a memory leak.
 
+```
+using NNNCSharp.Components.Costs;
+using NNNCSharp.Components.DQNEnvironments;
+using NNNCSharp.Components.Models;
+using NNNCSharp.Components.Models.Layers;
+using NNNCSharp.Components.Optimizers;
+using NNNCSharp.Components.Trainers;
+
+DQNEnvironment yourEnv; // the DQNEnvironment subclass you want to train in
+
+// Creates a model with the following architecture:
+// Convolutional layer with 8 filters, 3x3 kernels, and the ReLU activation function
+// Convolutional layer with 16 filters, 3x3 kernels, the ReLU activation function, and a spatial dropout of 0.05
+// Fully connected (Dense) layer with 128 neurons, the ReLU activation function, and a dropout of 0.1
+// Fully connected (Dense) layer with 64 neurons, the ReLU activation function, and a dropout of 0.1
+// Fully connected (Dense) layer 1 (output) neuron per discrete action in your DQNEnvironment, and no (Linear) activation function
+Model yourModel = new([
+  new Conv(8, new int[] { 3, 3 }, new ReLU()),
+  new Conv(16, new int[] { 3, 3 }, new ReLU(), 0.05f),
+  new Dense(128, new ReLU(), 0.1f),
+  new Dense(64, new ReLU(), 0.1f),
+  new Dense(yourEnv.ActionCount, new Linear())
+  ], yourEnv.StateFormat);
+
+Optimizer yourOptimizer = new SGD([desired learning rate]); // stochastic gradient descent optimizer
+Cost yourCost = new MSE() // mean squared error loss
+
+DQNTrainer yourTrainer = new(yourModel, yourEnv, [initial exploration rate], [exploration rate decay],
+  [minimum exploration rate], [how many steps to take between training on a batch], [discount factor],
+  yourOptimizer, yourCost, [how many experiences to store for replay], [how many opponent agents to store (for self-play environments)],
+  [batch size], [number of episodes between opponent agent copies (for self-play environments)],
+  [minimum number of initial episodes against a random opponent (for self-play environments)], [tau factor to use for target model updates],
+  [maximum gradient norm (for gradient clipping)], [minimum number of experiences before starting to train (must be >= batch size)]);
+
+yourTrainer.Train([optional ref FIFOBuffer<Episode> buffer for storing past episodes], [episodes to train for],
+  [number of episodes between performance tests], [number of episodes run during each performance test],
+  [optional file name to save training progress to]);
+
+yourModel = yourTrainer.Agent; // get the best-performing agent from the trainer
+```
+
 ## Creating a Custom DQN Environment
 1. Create a class inheriting from the DQNEnvironment abstract class:
 ```
