@@ -137,6 +137,13 @@ Contains static classes for loading various neural network training datasets.
 #### Section Classes
   - MNISTLoader - provides functions for loading the MNIST dataset from files
 
+### Exceptions
+#### Section Overview
+Contains implementations of custom exception subclasses.
+
+#### Section Classes
+  - InvalidFileFormatException - exception thrown when a file does not have the expected magic number
+
 ### Save System
 #### Section Overview
 Contains static classes for saving/loading neural network models and reading/writing the .nnn file format.
