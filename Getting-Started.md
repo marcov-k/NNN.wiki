@@ -32,8 +32,14 @@ Model yourModel = Saver.LoadModel("[yourfilename]"); // file name without any ex
 ```
 
 ## Training a Standard Model
+### Special Cases:
+- When using Model.Forward() or Model.Predict() with a single input instead of a batch, use Tensor.WrapBatch() on the input first to convert it into a batch of 1 input.
+- Whenever creating a new Tensor instance through any constructor, function or operator, ensure the instance is disposed via Tensor.Dispose() once it is no longer being used - otherwise it may become a memory leak.
 
 ## Training a DQN Agent
+### Special Cases:
+- When using Model.Forward() or Model.Predict() with a single input instead of a batch, use Tensor.WrapBatch() on the input first to convert it into a batch of 1 input.
+- Whenever creating a new Tensor instance through any constructor, function or operator, ensure the instance is disposed via Tensor.Dispose() once it is no longer being used - otherwise it may become a memory leak.
 
 ## Creating a Custom DQN Environment
 1. Create a class inheriting from the DQNEnvironment abstract class:
