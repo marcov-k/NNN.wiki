@@ -1729,6 +1729,20 @@ Creates a new C++ tensor instance with all elements initialized to the given val
 <br>
 <br>
 
+##### Constructor - Data Array Initialization
+###### Signature:
+```
+Public Tensor(float[] data, int[] dims, bool requiresGrad = false);
+```
+###### Parameters:
+  - float[] data - array of values to initialize the tensor with
+  - int[] dims - array representing the dimensions the new tensor will have
+  - bool requiresGrad - whether the new tensor must be included in gradient calculations
+###### Purpose / Functionality
+Creates a new C++ tensor instance initialized with the given values, along with a corresponding C# wrapper instance.
+<br>
+<br>
+
 ##### Scalar - Static Function
 ###### Signature:
 ```
